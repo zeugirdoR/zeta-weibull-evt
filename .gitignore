@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+fast_lfunc_evt
+smoke_test_b2/smoke_b2_zeta
