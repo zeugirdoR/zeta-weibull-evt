@@ -47,7 +47,20 @@ $$\xi_L(T) = \underbrace{-\frac{\alpha}{\ln N_{\text{KS}}(L, T) + \beta}}_{\text
 
 ---
 
-## 3. Repository Contents & Reproducing Everything (~3.5 Minutes on 24 Cores)
+## 3. Phase 2: Direct TOI Droplet ($\eta_\nu$) & Fair 2-Parameter Self-Dual ($\nu = \tfrac{1}{2}$) Validation
+
+Under the **Theory of Ignorance / Bounded Information Geometry** (`arXiv:2603.13613`), integrating the compact-support Droplet measure $\eta_\nu(x) \propto [1 - \beta \nu I_\delta(x:t_0)]_+^{1/\nu}$ near its horizon yields an **exact bijection between the TOI deformation parameter $\nu$ and the Weibull tail index $\xi$**:
+$$\xi(\nu) = -\frac{\nu}{1 + \nu} \qquad \left(\text{at self-dual } \nu = \tfrac{1}{2} \iff \xi = -\tfrac{1}{3} \approx -0.3333\right).$$
+
+To refute the objection that 3-parameter Weibull-GEV beat 2-parameter Gumbel/FHK merely via an extra free shape parameter, [Phase 2](PHASE2_TOI_SCORECARD.md) ([`PREREGISTRATION_PHASE2_TOI_DROPLET.md`](PREREGISTRATION_PHASE2_TOI_DROPLET.md)) locked **$\nu = \frac{1}{2}$** (leaving **only 2 free parameters**: mode $t_0$ and scale $s$, fitted via bounded $I_{1/2}$ Hellinger separation):
+- **Fair 2-Parameter Fight Won (`+35.5%` vs. 2P Gumbel, `+27.8%` vs. 2P FHK):** Across all 15 $L$-function cells, 2-parameter Curved Self-Dual TOI (`0.0616` mean KS) decisively beat both 2-parameter Gumbel (`0.0955`) and 2-parameter FHK (`0.0853`).
+- **2-Parameter Curved $I_{1/2}$ TOI Even Beats 3-Parameter GEV on Open-GRH $GL(2)$:** On **6 out of 9** $GL(2)$ cells (`Ramanujan_Delta` and `Elliptic_11a1`), 2-parameter Curved Self-Dual TOI outperformed 3-parameter `Weibull-GEV`, **cutting KS error in half on Ramanujan $\Delta_{12}$** (`0.0854 -> 0.0479` at $T=5\text{k}$; `0.0451 -> 0.0220` at $T=20\text{k}$), while 3-parameter Free-$\nu$ TOI beat GEV at high zeta heights ($T = 10^{11}$: `0.0172` vs. `0.0221`) and tracked GPD $\hat{\xi}$ across all 26 scales at **$r = 0.80$**.
+
+![Phase-2 Fair 2-Parameter Self-Dual TOI Droplet Validation & TOI-EVT Bijection Check](phase2_toi_droplet_validation.png)
+
+---
+
+## 4. Repository Contents & Reproducing Everything (~6 Minutes Total on 24 Cores)
 
 - [`PREREGISTRATION_PHASE1B_EVT.md`](PREREGISTRATION_PHASE1B_EVT.md) — Frozen Phase-1B protocol, hypotheses, and Go/Kill criteria committed before data generation.
 - [`fast_lfunc_evt.cpp`](fast_lfunc_evt.cpp) — Multi-threaded AVX2/OpenMP C++17 critical-line engine:

@@ -1,0 +1,391 @@
+{
+  "haar_un": {
+    "2": {
+      "M_clusters_train": 7.12,
+      "gpd_xi_decl95": -0.6973,
+      "toi_nu_hat": 0.6183,
+      "toi_implied_xi": -0.3821,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0716,
+        "FHK_2P_KL": 0.0671,
+        "GEV_3P_KL": 0.2298,
+        "GEV_3P_Ihalf": 0.0888,
+        "TOI_SelfDual_2P_Ihalf": 0.0807,
+        "TOI_FreeNu_3P_Ihalf": 0.0968
+      }
+    },
+    "3": {
+      "M_clusters_train": 6.51,
+      "gpd_xi_decl95": -0.4046,
+      "toi_nu_hat": 0.0511,
+      "toi_implied_xi": -0.0486,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0503,
+        "FHK_2P_KL": 0.0414,
+        "GEV_3P_KL": 0.033,
+        "GEV_3P_Ihalf": 0.0394,
+        "TOI_SelfDual_2P_Ihalf": 0.0626,
+        "TOI_FreeNu_3P_Ihalf": 0.041
+      }
+    },
+    "4": {
+      "M_clusters_train": 8.02,
+      "gpd_xi_decl95": -0.2947,
+      "toi_nu_hat": 0.0204,
+      "toi_implied_xi": -0.02,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0308,
+        "FHK_2P_KL": 0.0219,
+        "GEV_3P_KL": 0.0158,
+        "GEV_3P_Ihalf": 0.0204,
+        "TOI_SelfDual_2P_Ihalf": 0.0743,
+        "TOI_FreeNu_3P_Ihalf": 0.0285
+      }
+    },
+    "6": {
+      "M_clusters_train": 11.01,
+      "gpd_xi_decl95": -0.242,
+      "toi_nu_hat": 0.0201,
+      "toi_implied_xi": -0.0197,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0258,
+        "FHK_2P_KL": 0.0192,
+        "GEV_3P_KL": 0.0132,
+        "GEV_3P_Ihalf": 0.0153,
+        "TOI_SelfDual_2P_Ihalf": 0.0717,
+        "TOI_FreeNu_3P_Ihalf": 0.0264
+      }
+    },
+    "8": {
+      "M_clusters_train": 13.42,
+      "gpd_xi_decl95": -0.2136,
+      "toi_nu_hat": 0.0202,
+      "toi_implied_xi": -0.0198,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0319,
+        "FHK_2P_KL": 0.0167,
+        "GEV_3P_KL": 0.0104,
+        "GEV_3P_Ihalf": 0.0124,
+        "TOI_SelfDual_2P_Ihalf": 0.0706,
+        "TOI_FreeNu_3P_Ihalf": 0.019
+      }
+    },
+    "12": {
+      "M_clusters_train": 17.78,
+      "gpd_xi_decl95": -0.1903,
+      "toi_nu_hat": 0.0202,
+      "toi_implied_xi": -0.0198,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0215,
+        "FHK_2P_KL": 0.0186,
+        "GEV_3P_KL": 0.0157,
+        "GEV_3P_Ihalf": 0.0168,
+        "TOI_SelfDual_2P_Ihalf": 0.0694,
+        "TOI_FreeNu_3P_Ihalf": 0.0288
+      }
+    },
+    "16": {
+      "M_clusters_train": 21.6,
+      "gpd_xi_decl95": -0.1772,
+      "toi_nu_hat": 0.0201,
+      "toi_implied_xi": -0.0197,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0173,
+        "FHK_2P_KL": 0.0102,
+        "GEV_3P_KL": 0.0179,
+        "GEV_3P_Ihalf": 0.0186,
+        "TOI_SelfDual_2P_Ihalf": 0.0868,
+        "TOI_FreeNu_3P_Ihalf": 0.0293
+      }
+    },
+    "24": {
+      "M_clusters_train": 28.57,
+      "gpd_xi_decl95": -0.1956,
+      "toi_nu_hat": 0.02,
+      "toi_implied_xi": -0.0196,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0191,
+        "FHK_2P_KL": 0.0129,
+        "GEV_3P_KL": 0.0175,
+        "GEV_3P_Ihalf": 0.0184,
+        "TOI_SelfDual_2P_Ihalf": 0.0744,
+        "TOI_FreeNu_3P_Ihalf": 0.0288
+      }
+    },
+    "32": {
+      "M_clusters_train": 34.32,
+      "gpd_xi_decl95": -0.1593,
+      "toi_nu_hat": 0.02,
+      "toi_implied_xi": -0.0197,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.043,
+        "FHK_2P_KL": 0.0344,
+        "GEV_3P_KL": 0.0271,
+        "GEV_3P_Ihalf": 0.0265,
+        "TOI_SelfDual_2P_Ihalf": 0.0539,
+        "TOI_FreeNu_3P_Ihalf": 0.0281
+      }
+    },
+    "48": {
+      "M_clusters_train": 45.22,
+      "gpd_xi_decl95": -0.166,
+      "toi_nu_hat": 0.0204,
+      "toi_implied_xi": -0.02,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0278,
+        "FHK_2P_KL": 0.0136,
+        "GEV_3P_KL": 0.012,
+        "GEV_3P_Ihalf": 0.0129,
+        "TOI_SelfDual_2P_Ihalf": 0.0638,
+        "TOI_FreeNu_3P_Ihalf": 0.0182
+      }
+    },
+    "64": {
+      "M_clusters_train": 52.63,
+      "gpd_xi_decl95": -0.1523,
+      "toi_nu_hat": 0.02,
+      "toi_implied_xi": -0.0196,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0336,
+        "FHK_2P_KL": 0.0213,
+        "GEV_3P_KL": 0.019,
+        "GEV_3P_Ihalf": 0.0199,
+        "TOI_SelfDual_2P_Ihalf": 0.0568,
+        "TOI_FreeNu_3P_Ihalf": 0.0196
+      }
+    }
+  },
+  "zeta_gl1": {
+    "1e+05": {
+      "M_clusters_train": 18.69,
+      "gpd_xi_decl95": -0.3417,
+      "toi_nu_hat": 0.2133,
+      "toi_implied_xi": -0.1758,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0543,
+        "FHK_2P_KL": 0.0416,
+        "GEV_3P_KL": 0.0207,
+        "GEV_3P_Ihalf": 0.0244,
+        "TOI_SelfDual_2P_Ihalf": 0.0356,
+        "TOI_FreeNu_3P_Ihalf": 0.0277
+      }
+    },
+    "1e+07": {
+      "M_clusters_train": 22.48,
+      "gpd_xi_decl95": -0.2728,
+      "toi_nu_hat": 0.1266,
+      "toi_implied_xi": -0.1123,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0513,
+        "FHK_2P_KL": 0.0379,
+        "GEV_3P_KL": 0.0107,
+        "GEV_3P_Ihalf": 0.0099,
+        "TOI_SelfDual_2P_Ihalf": 0.0516,
+        "TOI_FreeNu_3P_Ihalf": 0.0132
+      }
+    },
+    "1e+08": {
+      "M_clusters_train": 24.6,
+      "gpd_xi_decl95": -0.2645,
+      "toi_nu_hat": 0.1321,
+      "toi_implied_xi": -0.1167,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0473,
+        "FHK_2P_KL": 0.0344,
+        "GEV_3P_KL": 0.0093,
+        "GEV_3P_Ihalf": 0.01,
+        "TOI_SelfDual_2P_Ihalf": 0.0459,
+        "TOI_FreeNu_3P_Ihalf": 0.0129
+      }
+    },
+    "1e+09": {
+      "M_clusters_train": 25.69,
+      "gpd_xi_decl95": -0.2405,
+      "toi_nu_hat": 0.1036,
+      "toi_implied_xi": -0.0939,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0506,
+        "FHK_2P_KL": 0.0363,
+        "GEV_3P_KL": 0.0139,
+        "GEV_3P_Ihalf": 0.0113,
+        "TOI_SelfDual_2P_Ihalf": 0.0571,
+        "TOI_FreeNu_3P_Ihalf": 0.012
+      }
+    },
+    "1e+10": {
+      "M_clusters_train": 27.89,
+      "gpd_xi_decl95": -0.2221,
+      "toi_nu_hat": 0.0932,
+      "toi_implied_xi": -0.0853,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0385,
+        "FHK_2P_KL": 0.0231,
+        "GEV_3P_KL": 0.0163,
+        "GEV_3P_Ihalf": 0.0166,
+        "TOI_SelfDual_2P_Ihalf": 0.0619,
+        "TOI_FreeNu_3P_Ihalf": 0.0205
+      }
+    },
+    "1e+11": {
+      "M_clusters_train": 29.39,
+      "gpd_xi_decl95": -0.2277,
+      "toi_nu_hat": 0.1116,
+      "toi_implied_xi": -0.1004,
+      "ks_oos": {
+        "Gumbel_2P_KL": 0.0525,
+        "FHK_2P_KL": 0.0379,
+        "GEV_3P_KL": 0.0221,
+        "GEV_3P_Ihalf": 0.0182,
+        "TOI_SelfDual_2P_Ihalf": 0.0509,
+        "TOI_FreeNu_3P_Ihalf": 0.0172
+      }
+    }
+  },
+  "automorphic_gl2": {
+    "Ramanujan_Delta_k12": {
+      "1000": {
+        "M_clusters_train": 26.33,
+        "gpd_xi_decl95": -0.2835,
+        "toi_nu_hat": 0.1714,
+        "toi_implied_xi": -0.1463,
+        "ks_oos": {
+          "Gumbel_2P_KL": 0.1755,
+          "FHK_2P_KL": 0.168,
+          "GEV_3P_KL": 0.1424,
+          "GEV_3P_Ihalf": 0.144,
+          "TOI_SelfDual_2P_Ihalf": 0.1171,
+          "TOI_FreeNu_3P_Ihalf": 0.1448
+        }
+      },
+      "5000": {
+        "M_clusters_train": 28.5,
+        "gpd_xi_decl95": -0.2963,
+        "toi_nu_hat": 0.1717,
+        "toi_implied_xi": -0.1465,
+        "ks_oos": {
+          "Gumbel_2P_KL": 0.1165,
+          "FHK_2P_KL": 0.1081,
+          "GEV_3P_KL": 0.0854,
+          "GEV_3P_Ihalf": 0.0872,
+          "TOI_SelfDual_2P_Ihalf": 0.0479,
+          "TOI_FreeNu_3P_Ihalf": 0.0879
+        }
+      },
+      "20000": {
+        "M_clusters_train": 30.67,
+        "gpd_xi_decl95": -0.2843,
+        "toi_nu_hat": 0.1461,
+        "toi_implied_xi": -0.1275,
+        "ks_oos": {
+          "Gumbel_2P_KL": 0.0836,
+          "FHK_2P_KL": 0.0716,
+          "GEV_3P_KL": 0.0451,
+          "GEV_3P_Ihalf": 0.0459,
+          "TOI_SelfDual_2P_Ihalf": 0.022,
+          "TOI_FreeNu_3P_Ihalf": 0.0464
+        }
+      }
+    },
+    "Elliptic_11a1_rk0": {
+      "1000": {
+        "M_clusters_train": 28.32,
+        "gpd_xi_decl95": -0.3496,
+        "toi_nu_hat": 0.3867,
+        "toi_implied_xi": -0.2788,
+        "ks_oos": {
+          "Gumbel_2P_KL": 0.1778,
+          "FHK_2P_KL": 0.1711,
+          "GEV_3P_KL": 0.1218,
+          "GEV_3P_Ihalf": 0.1165,
+          "TOI_SelfDual_2P_Ihalf": 0.1135,
+          "TOI_FreeNu_3P_Ihalf": 0.1134
+        }
+      },
+      "5000": {
+        "M_clusters_train": 29.43,
+        "gpd_xi_decl95": -0.36,
+        "toi_nu_hat": 0.4058,
+        "toi_implied_xi": -0.2887,
+        "ks_oos": {
+          "Gumbel_2P_KL": 0.1497,
+          "FHK_2P_KL": 0.1392,
+          "GEV_3P_KL": 0.0866,
+          "GEV_3P_Ihalf": 0.0806,
+          "TOI_SelfDual_2P_Ihalf": 0.0817,
+          "TOI_FreeNu_3P_Ihalf": 0.078
+        }
+      },
+      "20000": {
+        "M_clusters_train": 30.67,
+        "gpd_xi_decl95": -0.3509,
+        "toi_nu_hat": 0.406,
+        "toi_implied_xi": -0.2888,
+        "ks_oos": {
+          "Gumbel_2P_KL": 0.1154,
+          "FHK_2P_KL": 0.1063,
+          "GEV_3P_KL": 0.0523,
+          "GEV_3P_Ihalf": 0.048,
+          "TOI_SelfDual_2P_Ihalf": 0.0472,
+          "TOI_FreeNu_3P_Ihalf": 0.0457
+        }
+      }
+    },
+    "Elliptic_37a1_rk1": {
+      "1000": {
+        "M_clusters_train": 22.43,
+        "gpd_xi_decl95": -0.3685,
+        "toi_nu_hat": 0.4402,
+        "toi_implied_xi": -0.3056,
+        "ks_oos": {
+          "Gumbel_2P_KL": 0.1283,
+          "FHK_2P_KL": 0.1231,
+          "GEV_3P_KL": 0.0793,
+          "GEV_3P_Ihalf": 0.0795,
+          "TOI_SelfDual_2P_Ihalf": 0.0866,
+          "TOI_FreeNu_3P_Ihalf": 0.0766
+        }
+      },
+      "5000": {
+        "M_clusters_train": 23.05,
+        "gpd_xi_decl95": -0.3593,
+        "toi_nu_hat": 0.4463,
+        "toi_implied_xi": -0.3086,
+        "ks_oos": {
+          "Gumbel_2P_KL": 0.1135,
+          "FHK_2P_KL": 0.1081,
+          "GEV_3P_KL": 0.0627,
+          "GEV_3P_Ihalf": 0.0628,
+          "TOI_SelfDual_2P_Ihalf": 0.0718,
+          "TOI_FreeNu_3P_Ihalf": 0.0609
+        }
+      },
+      "20000": {
+        "M_clusters_train": 24.24,
+        "gpd_xi_decl95": -0.3765,
+        "toi_nu_hat": 0.3805,
+        "toi_implied_xi": -0.2756,
+        "ks_oos": {
+          "Gumbel_2P_KL": 0.077,
+          "FHK_2P_KL": 0.0723,
+          "GEV_3P_KL": 0.0306,
+          "GEV_3P_Ihalf": 0.0311,
+          "TOI_SelfDual_2P_Ihalf": 0.0327,
+          "TOI_FreeNu_3P_Ihalf": 0.0335
+        }
+      }
+    }
+  },
+  "summary": {
+    "elapsed_sec": 183.0,
+    "mean_ks_nt15_Gumbel_2P_KL": 0.0955,
+    "mean_ks_nt15_FHK_2P_KL": 0.0853,
+    "mean_ks_nt15_TOI_SelfDual_2P_Ihalf": 0.0616,
+    "fair_2param_gain_vs_Gumbel_pct": 35.5,
+    "fair_2param_gain_vs_FHK_pct": 27.8,
+    "gl2_mean_ks_GEV_3P_KL": 0.0785,
+    "gl2_mean_ks_GEV_3P_Ihalf": 0.0773,
+    "gl2_mean_ks_TOI_FreeNu_3P_Ihalf": 0.0764,
+    "gl2_rel_impr_TOI3P_vs_GEV_KL_pct": 2.7,
+    "corr_GPD_xi_vs_TOI_dictionary_26scales": 0.7962
+  }
+}
