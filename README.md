@@ -1,0 +1,74 @@
+# `zeta-weibull-evt`: Finite-Conductor Weibull Walls & Arithmetic Excess Across $U(N)$, $\zeta(\tfrac{1}{2}+it)$, and Open-GRH $GL(2)$ $L$-Functions
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Pre-Registered](https://img.shields.io/badge/Methodology-Pre--Registered%20%26%20Red--Teamed-success.svg)](PREREGISTRATION_PHASE1B_EVT.md)
+
+**Author:** Carlos C. Rodríguez ([omega0.xyz/omega8008](https://omega0.xyz/omega8008) · [github.com/zeugirdoR](https://github.com/zeugirdoR))  
+**Methodological Lineage:** [`creative-diffusion`](https://github.com/zeugirdoR/creative-diffusion) · [`wall-tail-selection`](https://github.com/zeugirdoR/wall-tail-selection) · Companion PQC Repo: [`droplet-lwe`](https://github.com/zeugirdoR/droplet-lwe)
+
+![Convergence of zeta(1/2+it) onto Haar U(N_KS), Open-GRH GL(2) Arithmetic Excess, and Hostile Threshold Ablations](keating_snaith_arithmetic_excess.png)
+
+---
+
+## 1. Scientific Motivation: Resolving the Finite-Height FHK Paradox in the Post-RH Landscape
+
+Even following the November 2026 formalization of classical RH and Dirichlet ($GL(1)$) GRH, **two central problems on critical-line $L$-function landscapes remain open**:
+1. **Open-GRH $GL(2)$ Automorphic $L$-Functions:** Holomorphic Hecke cusp forms (such as Ramanujan's weight-12 $\Delta$) and elliptic curves over $\mathbb{Q}$ (`11a1` of rank 0; `37a1` of Birch–Swinnerton-Dyer analytic rank 1) lie outside the $GL(1)$ theta-lift formalization.
+2. **The Computational Fyodorov–Hiary–Keating (FHK) Paradox:** Asymptotically ($N \to \infty$), short-interval ($2\pi$) maxima of $\log|\zeta(\frac{1}{2}+it)|$ follow the FHK Gaussian Multiplicative Chaos freezing law
+   $$F_{\text{FHK}}(y) = 2 e^{-y} K_1(2 e^{-y}), \qquad 1 - F_{\text{FHK}}(y) \sim 2 y e^{-2y} \quad (\text{tail index } \xi = 0).$$
+   Yet across all accessible numerical heights ($T \le 10^{20}+$), raw empirical maxima systematically lag asymptotic Gumbel/FHK predictions and exhibit severe local excursion clustering.
+
+Using **Ferro–Segers extremal-index declustering** ($\hat{\theta} \in [0.05, 0.38]$) paired with multi-threshold Generalized Pareto Distribution (GPD) tail-index auditing (`152,000` Haar $U(N)$ matrices across $N \in [2, 64]$ and `53,500` critical-line $2\pi$ blocks across $\zeta(s)$ up to $T = 10^{11}$ and three open-GRH $GL(2)$ families), this repository establishes a **two-component finite-conductor Weibull law**:
+
+$$\xi_L(T) = \underbrace{-\frac{\alpha}{\ln N_{\text{KS}}(L, T) + \beta}}_{\text{Universal RMT Log-Cascade Wall}} + \underbrace{\Delta\xi_{\text{arith}}(L, T)}_{\text{Euler-Product / Sato–Tate Excess} < 0}, \qquad N_{\text{KS}}(L, T) = \ln\mathfrak{q}(L, T).$$
+
+![Out-of-Sample KS Error Comparison Against Both Standard Gumbel and Exact MLE-Fitted FHK Bessel-K1](universal_weibull_collapse.png)
+
+---
+
+## 2. Headline Empirical Findings (All Pre-Registered Before Execution)
+
+1. **Universal Bounded Weibull Domain (`26 / 26` Scales Strictly $\hat{\xi} < 0$):**
+   - Across Haar $U(N)$ ($N \in [2, 64]$), $\hat{\xi}(N)$ relaxes **logarithmically** rather than algebraically ($\xi_{\text{RMT}}(N) = -\frac{0.876}{\ln N + 1.739}$ for $N \ge 4$, beating power-law $-c N^{-\gamma}$ by $2.2\times$ lower RMSE). Even at $N = 64$ (hard deterministic wall $64 \ln 2 = 44.36$), $\hat{\xi}(64) = -0.155\ [-0.180, -0.135]$ remains deeply Weibull-bounded because $\ln N$ grows glacially.
+2. **Crushes Both Standard Gumbel AND Exact Asymptotic FHK Bessel-$K_1$ Out-of-Sample (`15 / 15` Cells):**
+   - Evaluated strictly on held-out 50% block-maxima test splits, finite-scale **Weibull-GEV ($\xi < 0$)** cuts Kolmogorov–Smirnov error by **`+51.5%` vs. Standard Gumbel** and **`+43.6%` vs. exact MLE-fitted FHK Bessel-$K_1$** (`+29.5%` to `+73.0%` on $\zeta(\frac{1}{2}+it)$ up to $T = 10^{11}$; `+15.2%` to `+57.7%` across Ramanujan $\Delta_{12}$, `11a1`, and `37a1`).
+3. **Monotonic Convergence of $\zeta(\frac{1}{2}+it)$ onto $U(N_{\text{KS}})$ & $GL(2)$ Sato–Tate Ordering:**
+   - Honest pre-registration auditing caught both the Keating–Snaith $2\pi$ spacing cancellation ($N_{\text{KS}} = \ln\mathfrak{q}$ rather than $\frac{1}{2\pi}\ln\mathfrak{q}$) and a real **arithmetic Weibull excess** $\Delta\xi_{\text{arith}}(L, T) < 0$:
+   - On $\zeta(\frac{1}{2}+it)$, $\Delta\xi_{\text{arith}}$ shrinks by **$2.5\times$** from `-0.123` ($T = 10^5$) down to **`-0.039` / `-0.049`** ($T = 10^{10}\text{–}10^{11}$), visibly converging onto the Haar $U(N_{\text{KS}})$ curve!
+   - Across $GL(2)$ families at $T \in [10^3, 2 \times 10^4]$, $\hat{\xi}$ orders systematically by small-prime Euler / Sato–Tate rigidity: $\zeta(s)$ (`-0.25`) $>$ Ramanujan $\Delta_{12}$ (`-0.29`) $>$ Elliptic `11a1` (`-0.35`, rank 0) $\approx$ Elliptic `37a1` (`-0.37`, BSD rank 1).
+
+| Family & GRH Status | $T$ Range | $N_{\text{KS}} = \ln\mathfrak{q}$ | Declustered $\hat{\xi}_{0.95}$ | RMT $\xi_{\text{RMT}}(N_{\text{KS}})$ | Arithmetic Excess $\Delta\xi_{\text{arith}}$ | Held-Out KS Gain vs. FHK |
+|---|---|---:|---:|---:|---:|---:|
+| **Haar $U(N)$** *(RMT Reference)* | $N = 4 \to 64$ | $4.00 \to 64.00$ | `-0.288 -> -0.155` | `-0.280 -> -0.149` | `0.000` *(reference)* | Up to `+30.2%` |
+| **$GL(1)$ $\zeta(\frac{1}{2}+it)$** *(RH proved)* | $10^5 \to 10^{11}$ | $9.67 \to 23.49$ | `-0.342 -> -0.228` | `-0.219 -> -0.179` | **`-0.123 -> -0.039`** | **`+29.5%` to `+73.0%`** |
+| **$GL(2)$ Ramanujan $\Delta_{12}$** *(GRH Open)* | $10^3 \to 2\times 10^4$ | $10.13 \to 16.12$ | `-0.283 -> -0.284` | `-0.216 -> -0.194` | `-0.067 -> -0.090` | **`+15.2%` to `+37.0%`** |
+| **$GL(2)$ Elliptic `11a1` (rk 0)** *(GRH Open)* | $10^3 \to 2\times 10^4$ | $12.53 \to 18.52$ | `-0.350 -> -0.351` | `-0.205 -> -0.188` | `-0.145 -> -0.163` | **`+28.9%` to `+50.8%`** |
+| **$GL(2)$ Elliptic `37a1` (BSD rk 1)** *(GRH Open)* | $10^3 \to 2\times 10^4$ | $13.74 \to 19.73$ | `-0.368 -> -0.377` | `-0.201 -> -0.186` | `-0.167 -> -0.191` | **`+35.6%` to `+57.7%`** |
+
+---
+
+## 3. Repository Contents & Reproducing Everything (~3.5 Minutes on 24 Cores)
+
+- [`PREREGISTRATION_PHASE1B_EVT.md`](PREREGISTRATION_PHASE1B_EVT.md) — Frozen Phase-1B protocol, hypotheses, and Go/Kill criteria committed before data generation.
+- [`fast_lfunc_evt.cpp`](fast_lfunc_evt.cpp) — Multi-threaded AVX2/OpenMP C++17 critical-line engine:
+  - Block phasor-recurrence Riemann–Siegel evaluator for $\zeta(\frac{1}{2}+it)$ up to $T = 10^{12}$.
+  - Tile-streamed Lavrik–Rubinstein Gaussian Approximate Functional Equation for Ramanujan $\Delta_{12}$ (via Jacobi's sparse cube identity in `__int128`) and Weierstrass elliptic curves $E/\mathbb{Q}$, verified to $10^{-10}\text{–}10^{-17}$ on LMFDB critical-line zeros (`./fast_lfunc_evt verify_zeros`).
+- [`run_phase1b_atlas.py`](run_phase1b_atlas.py) & [`plot_keating_snaith_excess.py`](plot_keating_snaith_excess.py) — Full atlas runner, exact FHK Bessel-$K_0/K_1$ MLE fitter, multi-threshold declustering ablations, and figure generators.
+- [`PHASE1B_SCORECARD.md`](PHASE1B_SCORECARD.md) & [`results_phase1b_atlas.json`](results_phase1b_atlas.json) — Complete empirical tables and raw JSON outputs.
+- [`smoke_test_b2/`](smoke_test_b2/) — Initial scouting Smoke Test B2 (`T = 10^5..10^8`, `U(4..12)`).
+
+### Quickstart
+```bash
+# 1. Compile the OpenMP C++17 GL(1)/GL(2) L-function engine & verify LMFDB zeros
+g++ -O3 -march=native -fopenmp -std=c++17 fast_lfunc_evt.cpp -o fast_lfunc_evt
+./fast_lfunc_evt verify_zeros
+
+# 2. Run the full 26-scale Haar U(N), Zeta(10^5..10^11), and Open-GRH GL(2) Atlas (~3.3 minutes)
+python3 run_phase1b_atlas.py
+python3 plot_keating_snaith_excess.py
+```
+
+---
+
+## License
+MIT License — see [`LICENSE`](LICENSE).
