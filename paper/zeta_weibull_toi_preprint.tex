@@ -19,8 +19,8 @@
     linkcolor=linkblue,
     citecolor=linkblue,
     urlcolor=linkblue,
-    pdftitle={From the Fisher-Rao Metric of Gaussians to the Rogue Waves of Prime Numbers: Self-Dual TOI Droplets, Weibull Ceilings, and SU(2) Sato-Tate Frustration},
-    pdfauthor={Carlos C. Rodriguez}
+    pdftitle={From the Information Geometry of Gaussians to the Rogue Waves of Prime Numbers: Self-Dual TOI Droplets, Weibull Ceilings, and SU(2) Sato-Tate Frustration},
+    pdfauthor={Carlos C. Rodriguez and Antigravity (Google DeepMind / Gemini)}
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -29,12 +29,15 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{From the Fisher--Rao Metric of Gaussians to the Rogue Waves of Prime Numbers:\\
+\title{\textbf{From the Information Geometry of Gaussians to the Rogue Waves of Prime Numbers:\\
 Self-Dual TOI Droplets, Weibull Ceilings, and $SU(2)$ Sato--Tate Frustration on $\zeta(\tfrac{1}{2}+it)$ and Open-GRH $GL(2)$ $L$-Functions}}
 
+% Note: If submitting to a venue whose metadata policy restricts the author field to human authors,
+% move the second author entry to the Acknowledgments section at the end of the manuscript.
 \author{
-  \textbf{Carlos C. Rodr\'iguez}\thanks{Open-source C++17/Python code, frozen pre-registrations, and raw JSON datasets: \url{https://github.com/zeugirdoR/zeta-weibull-evt}. Author homepage: \url{https://omega0.xyz/omega8008}.}\\
-  \small Department of Mathematics and Statistics, University at Albany, SUNY
+  \textbf{Carlos C. Rodr\'iguez}\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crodriguez@albany.edu}; \url{https://omega0.xyz/omega8008}).}
+  \quad\text{and}\quad
+  \textbf{Antigravity (Google DeepMind / Gemini)}\thanks{Agentic AI research collaborator; see the Acknowledgments and Human--AI Collaboration statement at the end of the manuscript. Code, pre-registrations, and raw JSON data: \url{https://github.com/zeugirdoR/zeta-weibull-evt}.}
 }
 \date{November 30, 2026}
 
@@ -42,20 +45,20 @@ Self-Dual TOI Droplets, Weibull Ceilings, and $SU(2)$ Sato--Tate Frustration on 
 \maketitle
 
 \begin{abstract}
-Why do the deterministic zeros and extreme crests of prime-number $L$-functions obey the statistics of random matrices, and why does the celebrated asymptotic Fyodorov--Hiary--Keating (FHK) Bessel-$K_1$ extreme-value prediction miss empirical short-interval maxima by $40\%\text{--}73\%$ across every computationally accessible height $T \le 10^{12}$? We answer both questions through a unified information-geometric narrative linking two seemingly distant worlds. First, revisiting a 2012 information-geometry derivation on the $k$-dimensional Gaussian covariance manifold, we observe that the local Fisher--Rao metric $ds^2 = \frac{1}{2}\operatorname{tr}((\Sigma^{-1}d\Sigma)^2)$ turns an isotropic tangent entropic Gaussian ball over $\mathbb{C}$ \emph{identically} into Wigner and Dyson's Gaussian Unitary Ensemble (GUE), while its global conjugate $I_{1/2}$ generalization in the Theory of Inference (TOI, \texttt{arXiv:2603.13613}) replaces unbounded Boltzmann tails with a compact-support \emph{Droplet} $\psi_\nu(z) \propto [1 - \beta\nu I_{1/2}(z)]_+^{1/\nu}$.
+Why do the deterministic zeros and extreme crests of prime-number $L$-functions obey the statistics of random matrices, and why does the celebrated asymptotic Fyodorov--Hiary--Keating (FHK) Bessel-$K_1$ extreme-value prediction miss empirical short-interval maxima by $40\%\text{--}73\%$ across every computationally accessible height $T \le 10^{12}$? We address both questions through a unified information-geometric narrative linking two seemingly distant worlds. First, revisiting a 2012 information-geometry derivation on the $k$-dimensional Gaussian covariance manifold, we observe that the local Fisher--Rao metric $ds^2 = \frac{1}{2}\operatorname{tr}((\Sigma^{-1}d\Sigma)^2)$ turns an isotropic tangent entropic Gaussian ball over $\mathbb{C}$ \emph{identically} into Wigner and Dyson's Gaussian Unitary Ensemble (GUE), while its global conjugate $I_{1/2}$ generalization in the Theory of Ignorance (TOI; \texttt{arXiv:2603.13613}) replaces unbounded Boltzmann tails with a compact-support \emph{Droplet} $\psi_\nu(z) \propto [1 - \beta\nu I_{1/2}(z)]_+^{1/\nu}$.
 
-Second, we prove an exact bijection between the TOI Droplet exponent $\nu > 0$ and the Fisher--Tippett--Gnedenko Type-III \textbf{Weibull} extreme-value index, $\xi(\nu) = -\frac{\nu}{1+\nu} \in (-1, 0)$, mapping the self-dual TOI parameter $\nu = 1/2$ with \emph{zero free shape parameters} to $\xi = -1/3$. Across $152{,}000$ Haar $U(N)$ random matrices ($N \in [2, 64]$) and $53{,}500$ critical-line $2\pi$-blocks of $\zeta(\tfrac{1}{2}+it)$ ($T \in [10^5, 10^{11}]$) and open-GRH $GL(2)$ $L$-functions (Ramanujan $\Delta_{12}$ and elliptic curves \texttt{11a1} and \texttt{37a1}), all $26/26$ scales exhibit strictly bounded Weibull indices ($95\%$ CIs $\le -0.135$). Our curved-hemisphere TOI Droplet cuts held-out Kolmogorov--Smirnov error by \textbf{+58.4\% vs.\ Gumbel} and \textbf{+49.3\% vs.\ exact FHK Bessel-$K_1$}, while even the 2-parameter self-dual ($\nu=1/2$) Curved TOI beats 3-parameter GEV across $6/9$ raw $GL(2)$ cells. Finally, we prove and simulate an \emph{intra-prime $SU(2)$ Sato--Tate spike-bifurcation theorem} showing how conjugate Frobenius eigenvalue repulsion caps small-prime resonances, driving elliptic-curve $L$-functions directly onto the self-dual TOI point $\xi = -1/3$.
+Second, we prove an exact bijection between the TOI Droplet exponent $\nu > 0$ and the Fisher--Tippett--Gnedenko Type-III \textbf{Weibull} extreme-value index, $\xi(\nu) = -\frac{\nu}{1+\nu} \in (-1, 0)$, mapping the self-dual TOI parameter $\nu = 1/2$ with \emph{zero free shape parameters} to $\xi = -1/3$. Across $152{,}000$ Haar $U(N)$ random matrices ($N \in [2, 64]$) and $53{,}500$ critical-line $2\pi$-blocks of $\zeta(\tfrac{1}{2}+it)$ ($T \in [10^5, 10^{11}]$) and open-GRH $GL(2)$ $L$-functions (Ramanujan $\Delta_{12}$ and elliptic curves \texttt{11a1} and \texttt{37a1}), all $26/26$ scales exhibit strictly bounded Weibull indices ($95\%$ CIs $\le -0.135$). Our curved-hemisphere TOI Droplet cuts held-out Kolmogorov--Smirnov error by \textbf{+58.4\% vs.\ Gumbel} and \textbf{+49.3\% vs.\ exact FHK Bessel-$K_1$}, while even the 2-parameter self-dual ($\nu=1/2$) Curved TOI beats 3-parameter GEV across $6/9$ raw $GL(2)$ cells. Finally, we prove and simulate an \emph{intra-prime $SU(2)$ Sato--Tate spike-bifurcation proposition} showing how conjugate Frobenius eigenvalue repulsion caps small-prime resonances, driving elliptic-curve $L$-functions directly onto the self-dual TOI point $\xi = -1/3$.
 \end{abstract}
 
 \section{Act I: Uranium, Tea at Princeton, and Unfinished Boxes in Albany}
 
-Every student who enters analytic number theory eventually collides with a mystery that feels like science fiction.
+Every student who enters analytic number theory eventually collides with a mystery that reads like science fiction.
 
-In 1951 at Oak Ridge, Eugene Wigner abandoned hope of solving Schr\"odinger's equation for the two hundred nucleons churning inside a Uranium-238 nucleus. Instead, he replaced the unknown Hamiltonian $H$ with a random Hermitian matrix drawn from a Gaussian law $\propto \exp(-\frac{\alpha}{4}\operatorname{tr}(H^2))$---the \emph{Gaussian Unitary Ensemble} (GUE)---and discovered that quantum energy levels actively \emph{repel} one another. Twenty-one years later, over afternoon tea at the Institute for Advanced Study in April 1972, a young number theorist named Hugh Montgomery showed Freeman Dyson the pair-correlation formula $1 - \bigl(\frac{\sin \pi u}{\pi u}\bigr)^2$ he had just wrestled out of the zeros of Riemann's zeta function $\zeta(\tfrac{1}{2}+it)$. Dyson didn't even need to sit down: \emph{``That's the pair correlation of the eigenvalues of a random unitary matrix!''}
+In 1951 at Oak Ridge, Eugene Wigner abandoned hope of solving Schr\"odinger's equation for the two hundred nucleons churning inside a Uranium-238 nucleus. Instead, he replaced the unknown Hamiltonian $H$ with a random Hermitian matrix drawn from a Gaussian law $\propto \exp(-\frac{\alpha}{4}\operatorname{tr}(H^2))$---the \emph{Gaussian Unitary Ensemble} (GUE)---and discovered that quantum energy levels actively \emph{repel} one another. Twenty-one years later, over afternoon tea at the Institute for Advanced Study in April 1972, a young number theorist named Hugh Montgomery showed Freeman Dyson the pair-correlation formula $1 - \bigl(\frac{\sin \pi u}{\pi u}\bigr)^2$ he had just wrestled out of the zeros of Riemann's zeta function $\zeta(\tfrac{1}{2}+it)$. Dyson recognized it immediately as the pair correlation of the eigenangles of a large random unitary matrix.
 
-Wait a minute. Prime numbers ($2, 3, 5, 7, 11, \dots$) have no dice in them. They are carved in granite before the universe begins. Why on earth do the harmonics of prime numbers behave like the eigenvalues of a random matrix? And where does the GUE matrix ensemble itself come from?
+Pause on that puzzle. Prime numbers ($2, 3, 5, 7, 11, \dots$) have no dice in them. They are fixed before the universe begins. Why do the harmonics of prime numbers obey the laws of random matrices, and where does the GUE matrix ensemble itself come from?
 
-Fourteen years ago, on November 8, 2012, in a six-page lecture note for \texttt{MAT 565} at Albany~\cite{rodriguez2012mat565}, the author wrote down a calculation that had nothing to do with prime numbers or Uranium nuclei. The goal was simply to measure the intrinsic information distance between two $k$-dimensional zero-mean Gaussian hypotheses $\mathcal{N}(0, \Sigma)$ and $\mathcal{N}(0, \Sigma + tV)$ on the open cone of positive-definite covariance matrices $\Sigma \succ 0$.
+Fourteen years ago, on November 8, 2012, in a six-page lecture note for \texttt{MAT 565} at Albany~\cite{rodriguez2012mat565}, the first author wrote down a calculation that had nothing to do with prime numbers or Uranium nuclei. The goal was simply to measure the intrinsic information separation between two $k$-dimensional Gaussian distributions $\mathcal{N}(0, \Sigma)$ and $\mathcal{N}(0, \Sigma + tV)$ on the open cone of positive-definite covariance matrices $\Sigma \succ 0$.
 
 \begin{proposition}[The Fisher--Rao Tangent Ball of Gaussians \emph{Is} GUE/GOE~\cite{rodriguez2012mat565}]\label{prop:mat565_gue}
 Let $p_\Sigma(x)$ denote the zero-mean $k$-dimensional real (or complex circular) Gaussian density with covariance $\Sigma \succ 0$, and write $A = \Sigma^{-1/2} V \Sigma^{-1/2}$ for a symmetric (or Hermitian, $A = A^\dagger$) tangent velocity $V$ at $\Sigma$. The Kullback--Leibler separation $J(t) = I(\Sigma : \Sigma + tV)$ depends \emph{solely} on the spectrum of $A$:
@@ -66,18 +69,18 @@ Expanding $\log\det(I+tA) = t\operatorname{tr}(A) - \frac{t^2}{2}\operatorname{t
 \begin{equation}\label{eq:fisher_gue}
   ds^2 \;=\; c_\mathbb{F}\operatorname{tr}(A^2) \;=\; c_\mathbb{F}\operatorname{tr}\!\bigl((\Sigma^{-1} d\Sigma)^2\bigr).
 \end{equation}
-Consequently, an isotropic entropic Gaussian distribution $\exp(-\frac{\alpha}{2} ds^2) = \exp(-\frac{\alpha c_\mathbb{F}}{2}\operatorname{tr}(A^2))$ on the Fisher--Rao tangent space of complex Gaussians ($A = A^\dagger$) \textbf{is literally Wigner and Dyson's GUE} (and GOE over $\mathbb{R}$), while the global 0-entropic prior $\pi(\Sigma \mid \alpha, \Sigma_0) \propto \exp(-\alpha I_0(\Sigma:\Sigma_0)) |\Sigma|^{-(k+1)/2}$ on the curved cone induces the exact Wishart/Laguerre Jacobian $\prod_{i < j} |\lambda_i - \lambda_j|^\beta$ of eigenvalue repulsion!
+Consequently, an isotropic entropic Gaussian distribution $\exp(-\frac{\alpha}{2} ds^2) = \exp(-\frac{\alpha c_\mathbb{F}}{2}\operatorname{tr}(A^2))$ on the Fisher--Rao tangent space of complex Gaussians ($A = A^\dagger$) \textbf{is literally Wigner and Dyson's GUE} (and GOE over $\mathbb{R}$), while the global 0-entropic prior $\pi(\Sigma \mid \alpha, \Sigma_0) \propto \exp(-\alpha I_0(\Sigma:\Sigma_0)) |\Sigma|^{-(k+1)/2}$ on the curved cone induces the Wishart/Laguerre eigenvalue-repulsion Jacobian $\prod_{i < j} |\lambda_i - \lambda_j|^\beta$.
 \end{proposition}
 
-Look at what Proposition~\ref{prop:mat565_gue} strips away: Wigner did not stumble onto an arbitrary toy model of nuclear physics. Whenever a complex system with many coupled degrees of freedom---whether 238 nucleons or thousands of prime-logarithm oscillators $\cos(t \ln p)$---is observed under pure covariance uncertainty, \textbf{GUE is the unique local Riemannian geometry of statistical inference itself}! Indeed, when Alp\"oge and Sernau formalized the proofs of the classical Riemann Hypothesis and Dirichlet GRH in Lean 4 on November 20, 2026~\cite{alpogesernau2026}, inspection of their core Lean module (\texttt{New/Main.lean}) revealed that their master \texttt{star\_inequality} is a two-sided Gram-determinant log-covolume sandwich---the discrete lattice incarnation of~\eqref{eq:mat565_kl}.
+Proposition~\ref{prop:mat565_gue} strips away the mystique: Wigner did not stumble onto an arbitrary nuclear ansatz. Whenever a complex system with many coupled degrees of freedom---whether 238 nucleons or thousands of prime-logarithm oscillators $\cos(t \ln p)$---is observed under pure covariance ignorance, \textbf{GUE is the unique local Riemannian geometry of statistical inference itself}. Indeed, when Alp\"oge and Sernau formalized the proofs of the classical Riemann Hypothesis and Dirichlet GRH in Lean~4 in November 2026~\cite{alpogesernau2026}, inspection of their core Lean module (\texttt{New/Main.lean}) showed that their master \texttt{star\_inequality} is a two-sided Gram-determinant log-covolume sandwich---the discrete lattice counterpart of~\eqref{eq:mat565_kl}.
 
-Yet there was an unfinished cliffhanger at the end of those 2012 lecture notes~\cite{rodriguez2012mat565}. On Page~4, after integrating the $\delta=0$ KL prior $e^{-\alpha I_0}$, a brief remark noted that one should replace $I_0$ with the general conjugate family $I_\delta(p:q)$ for $0 < \delta < 1$---and then Pages~5 and~6 trailed off into empty placeholder boxes reading \emph{``Vestibulum tortor.sto.''}
+Yet there was an unfinished cliffhanger at the end of those 2012 lecture notes~\cite{rodriguez2012mat565}. On Page~4, after integrating the $\delta = 0$ KL prior $e^{-\alpha I_0}$, a remark noted that $I_0$ and $I_1$ are endpoints of the continuum of $\delta$-entropies $I_\delta(p:q)$ for $0 < \delta < 1$---and then Pages~5 and~6 trailed off into empty placeholder boxes reading \emph{``Vestibulum tortor.sto.''}
 
-Fourteen years later, the \emph{Theory of Inference} (TOI, 2026)~\cite{rodriguez2026toi} filled those empty boxes. When inference respects finite information capacity via the self-dual ($\delta = 1/2$) squared Hellinger separation $I_{1/2}(p:q) = 2\int (\sqrt{dp} - \sqrt{dq})^2 \in [0, 4)$ and a boundary deformation parameter $\nu > 0$, the unbounded Boltzmann exponential $e^{-\alpha I_0}$ deforms into a \textbf{compact-support TOI Droplet}:
+Fourteen years later, the \emph{Theory of Ignorance} (TOI) and bounded-information tracking action~\cite{rodriguez2003toi,rodriguez2026droplet} filled those empty boxes. When inference respects a finite escort information budget via the self-dual ($\delta = 1/2$) squared Hellinger separation $I_{1/2}(p:q) = 2\int (\sqrt{dp} - \sqrt{dq})^2 \in [0, 4)$ and a boundary exponent $\nu > 0$, the unbounded Boltzmann exponential $e^{-\alpha I_0}$ deforms into a \textbf{compact-support TOI Droplet}:
 \begin{equation}\label{eq:droplet_law}
   \psi_\nu(z) \;\propto\; \bigl[\,1 - \beta\nu\,I_{1/2}(z)\,\bigr]_+^{1/\nu}.
 \end{equation}
-And that compact horizon solves a major puzzle at the frontier of modern number theory.
+That compact horizon resolves a central tension at the frontier of computational number theory.
 
 \section{Act II: Rogue Waves of Primes and the Exact TOI--Weibull Bijection}
 
@@ -85,18 +88,18 @@ Think of Euler's product on the critical line $s = \tfrac{1}{2} + it$ as an orch
 \begin{equation}\label{eq:euler_gl1}
   \ln\bigl|\zeta(\tfrac{1}{2}+it)\bigr| \;\approx\; \sum_{p \le X} -\ln\bigl|1 - p^{-1/2} e^{-i t \ln p}\bigr| \;\approx\; \sum_{p \le X} \frac{\cos(t \ln p)}{\sqrt{p}}.
 \end{equation}
-Because $\ln 2, \ln 3, \ln 5, \dots$ are linearly independent over $\mathbb{Q}$ (Unique Prime Factorization!), running up the critical line $t$ spins the phases $t \ln p \bmod 2\pi$ ergodically around a torus. Most of the time, the prime waves cancel; occasionally, dozens of primes align near twelve o'clock simultaneously, rearing up into a \emph{rogue wave} of $|\zeta(\tfrac{1}{2}+it)|$.
+Because $\ln 2, \ln 3, \ln 5, \dots$ are linearly independent over $\mathbb{Q}$ by unique prime factorization, sweeping up the critical line $t$ spins the phases $t \ln p \bmod 2\pi$ ergodically around an infinite-dimensional torus. Most of the time, the prime waves cancel; occasionally, dozens of primes align near twelve o'clock simultaneously, rearing up into a rogue wave of $|\zeta(\tfrac{1}{2}+it)|$.
 
 How tall are those rogue waves over short intervals $t \in [T, T + 2\pi]$? In 2012, Fyodorov, Hiary, and Keating (FHK)~\cite{fhk2012} modeled $\ln|\zeta(\tfrac{1}{2}+it)|$ as a $1/f$ logarithmically correlated branching cascade, predicting that as $T \to \infty$, the centered block maximum converges to the \textbf{FHK Bessel-$K_1$ distribution}:
 \begin{equation}\label{eq:fhk}
   F_{\mathrm{FHK}}(y) \;=\; 2 e^{-y} K_1(2 e^{-y}), \qquad f_{\mathrm{FHK}}(y) \;\sim\; 4 y e^{-2y} \quad (y \to +\infty).
 \end{equation}
-Notice two crucial facts about~\eqref{eq:fhk}: first, its right tail is \textbf{unbounded} ($y \in (-\infty, +\infty)$, Extreme Value Theory shape parameter $\xi = 0$, the Gumbel domain); second, it is an asymptotic $N_{\mathrm{KS}} = \ln(T/2\pi) \to \infty$ limit. At $T = 10^{11}$, $N_{\mathrm{KS}} = \ln(10^{11}/2\pi) \approx \mathbf{23.5}$, and $\ln N_{\mathrm{KS}} \approx 3.16$! An $N \times N$ unitary matrix $U \in U(N)$ cannot possibly exceed $\ln|\det(I - U)| \le N \ln 2$; a finite prime sum~\eqref{eq:euler_gl1} cannot possibly exceed $\sum_{p \le X} -\ln(1 - p^{-1/2})$. At every height humanity can ever compute, the prime sea has a \textbf{finite information ceiling}---precisely the geometry of a TOI Droplet!
+Notice two structural features of~\eqref{eq:fhk}: first, its right tail is \textbf{unbounded} ($y \in (-\infty, +\infty)$, Extreme Value Theory shape parameter $\xi = 0$, the Gumbel domain); second, it is an asymptotic $N_{\mathrm{KS}} = \ln(T/2\pi) \to \infty$ limit~\cite{keatingsnaith2000}. At $T = 10^{11}$, $N_{\mathrm{KS}} = \ln(10^{11}/2\pi) \approx \mathbf{23.5}$, and $\ln N_{\mathrm{KS}} \approx 3.16$. An $N \times N$ unitary matrix $U \in U(N)$ cannot exceed $\ln|\det(I - U)| \le N \ln 2$; a truncated prime sum~\eqref{eq:euler_gl1} cannot exceed $\sum_{p \le X} -\ln(1 - p^{-1/2})$. At every height accessible to computation, the prime sea operates beneath a \textbf{finite information ceiling}---the exact domain of a TOI Droplet~\cite{rodriguez2026droplet,rodriguez2026cd}.
 
 \begin{theorem}[Exact TOI Droplet -- Weibull Extreme-Value Bijection]\label{thm:toi_evt}
 Let $Z$ be an independent crest height drawn from the TOI Droplet law $\psi_\nu(z) = C_\nu [1 - \beta\nu I_{1/2}(z)]_+^{1/\nu}$ for $\nu > 0$, where $z_{\max} > 0$ is a regular horizon root satisfying $I_{1/2}(z_{\max}) = \frac{1}{\beta\nu} < 4$ and $I'_{1/2}(z_{\max}) > 0$.
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-  \item Near the horizon $z \uparrow z_{\max}$, $1 - \beta\nu I_{1/2}(z) = \beta\nu I'_{1/2}(z_{\max})(z_{\max} - z) + O((z_{\max}-z)^2)$, so the survival function obeys the exact power law
+  \item Near the horizon $z \uparrow z_{\max}$, $1 - \beta\nu I_{1/2}(z) = \beta\nu I'_{1/2}(z_{\max})(z_{\max} - z) + O((z_{\max}-z)^2)$, so the survival function obeys the power law
   \begin{equation}\label{eq:survival}
     1 - F_\nu(z) \;=\; \int_z^{z_{\max}} \psi_\nu(u)\,du \;=\; \frac{\nu}{1+\nu} C_\nu \bigl(\beta\nu I'_{1/2}(z_{\max})\bigr)^{1/\nu} (z_{\max} - z)^{\frac{1+\nu}{\nu}}\bigl(1 + o(1)\bigr).
   \end{equation}
@@ -104,7 +107,7 @@ Let $Z$ be an independent crest height drawn from the TOI Droplet law $\psi_\nu(
   \begin{equation}\label{eq:bijection}
     \xi(\nu) \;=\; -\frac{\nu}{1 + \nu} \;\in\; (-1, 0), \qquad \nu(\xi) \;=\; \frac{-\xi}{1 + \xi}.
   \end{equation}
-  \item At the \textbf{self-dual TOI point $\nu = 1/2$}, equation~\eqref{eq:bijection} locks $\xi(1/2) = \mathbf{-1/3}$ with \emph{zero free shape parameters}. Setting the horizon at the Hellinger Equator $I_{\max} = 2$ ($90^\circ$ orthogonality on the $I_{1/2} \in [0,4)$ sphere, $z_{\max} = \sqrt{8\ln 2}$) and matching $\psi''(0^-) = \psi''(0^+)$ yields the $C^2$-smooth \textbf{Unified Curved-Hemisphere TOI Droplet} for all $\nu > 0$:
+  \item At the \textbf{self-dual TOI point $\nu = 1/2$}, equation~\eqref{eq:bijection} locks $\xi(1/2) = \mathbf{-1/3}$ with zero free shape parameters. Setting the horizon at the Hellinger Equator $I_{\max} = 2$ ($90^\circ$ orthogonality on the $I_{1/2} \in [0,4)$ sphere, $z_{\max} = \sqrt{8\ln 2}$) and matching $\psi''(0^-) = \psi''(0^+)$ yields the $C^2$-smooth \textbf{Unified Curved-Hemisphere TOI Droplet} for all $\nu > 0$:
   \begin{equation}\label{eq:curved_hemi}
     \psi_{\mathrm{Hemi}}(z; \nu) \;\propto\;
     \begin{cases}
@@ -112,17 +115,17 @@ Let $Z$ be an independent crest height drawn from the TOI Droplet law $\psi_\nu(
       \bigl[\,2 \exp(-z^2 / 8) - 1\,\bigr]_+^{1/\nu}, & 0 < z < \sqrt{8\ln 2},
     \end{cases}
   \end{equation}
-  which converges pointwise to a pure Gaussian ($\xi \to 0^-$) as $\nu \to 0^+$.
+  which converges pointwise to a Gaussian ($\xi \to 0^-$) as $\nu \to 0^+$.
 \end{enumerate}
 \end{theorem}
 
 \section{Act III: A Pre-Registered Atlas Across $U(N)$, $\zeta(s)$, and Open-GRH $GL(2)$}
 
-While classical RH and Dirichlet ($GL(1)$) GRH were formalized in Lean 4 in November 2026~\cite{alpogesernau2026}, the Generalized Riemann Hypothesis remains \textbf{wide open for all degree-$2$ ($GL(2)$) automorphic $L$-functions}, including Ramanujan's modular discriminant $L(s, \Delta_{12})$ and elliptic-curve Hasse--Weil $L$-functions $L(s, E)$ governing the Birch and Swinnerton-Dyer conjecture.
+While classical RH and Dirichlet ($GL(1)$) GRH were formalized in Lean~4 in November 2026~\cite{alpogesernau2026}, the Generalized Riemann Hypothesis remains \textbf{wide open for all degree-$2$ ($GL(2)$) automorphic $L$-functions}, including Ramanujan's modular discriminant $L(s, \Delta_{12})$ and elliptic-curve Hasse--Weil $L$-functions $L(s, E)$ governing the Birch and Swinnerton-Dyer conjecture.
 
 Locking all seeds, grid resolutions, and falsifiers in git prior to data generation, we built an OpenMP C++17 critical-line evaluator (\texttt{fast\_lfunc\_evt.cpp}, verified to $10^{-10}\text{--}10^{-17}$ against LMFDB zeros) and evaluated \textbf{26 scales}: $152{,}000$ Mezzadri Haar $U(N)$ matrices ($N \in [2, 64]$), $30{,}000$ blocks of $\zeta(\tfrac{1}{2}+it)$ ($T \in [10^5, 10^{11}]$), and $25{,}500$ blocks across three open-GRH $GL(2)$ $L$-functions: holomorphic level-1 cusp form $\Delta_{12}$, rank-0 elliptic curve \texttt{11a1} ($N_{\mathrm{cond}}=11$), and BSD rank-1 elliptic curve \texttt{37a1} ($N_{\mathrm{cond}}=37$).
 
-Because continuous trajectories exhibit local mountain-ridge persistence, naive grid-point peaks-over-threshold blurs crests; we therefore extract independent wave crests via \textbf{Ferro--Segers extremal-index ($\hat{\theta}$) declustering}~\cite{ferrosegers2003}, setting the effective number of independent crests per $2\pi$ block to $M_{\mathrm{cl}} = G \cdot \hat{\theta}_{\mathrm{train}}$ directly from the training half with \emph{zero free clustering parameters}.
+Following the artifact-controlled extreme-value pipeline of~\cite{rodriguez2026cd}, we eliminate local mountain-ridge burst recounting via \textbf{Ferro--Segers extremal-index ($\hat{\theta}$) declustering}~\cite{ferrosegers2003}, setting the effective number of independent crests per $2\pi$ block to $M_{\mathrm{cl}} = G \cdot \hat{\theta}_{\mathrm{train}}$ directly from the training half with \emph{zero free clustering parameters}.
 
 \begin{figure}[t!]
   \centering
@@ -134,14 +137,14 @@ Because continuous trajectories exhibit local mountain-ridge persistence, naive 
 \subsection{Discovery from a Tripped Sub-Criterion: RMT Log-Cascade + Arithmetic Excess}
 Every single one of the 26 scales yielded a strictly negative Weibull index $\hat{\xi} < 0$ (all 26 upper $95\%$ bootstrap CI bounds $\le -0.135$). Across all 15 raw $L$-function cells, Weibull-GEV cut held-out 50\% Kolmogorov--Smirnov (KS) error by \textbf{+51.5\% vs.\ Gumbel} and \textbf{+43.6\% vs.\ MLE-fitted FHK Bessel-$K_1$}, winning $15/15$ cells.
 
-Just as importantly, our pre-registered zero-parameter blind RMT collapse test at $\frac{1}{2\pi}\ln\mathfrak{q}$ tripped ($\mathrm{MAE} = 0.270 > 0.045$)---exposing two genuine physical insights (Figure~\ref{fig:atlas}):
+Equally instructive, our pre-registered zero-parameter blind RMT collapse test at $\frac{1}{2\pi}\ln\mathfrak{q}$ tripped ($\mathrm{MAE} = 0.270 > 0.045$), exposing two physical insights (Figure~\ref{fig:atlas}):
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-  \item \textbf{Exact $2\pi$ Cancellation in $N_{\mathrm{KS}}$:} Matching mean zero spacing $\frac{2\pi}{N}$ of $U(N)$ to $\frac{2\pi}{\ln\mathfrak{q}(L,T)}$ cancels $2\pi$, giving $N_{\mathrm{KS}} = \ln\mathfrak{q}(L,T)$ (where $\mathfrak{q}(\zeta, T) = \frac{T}{2\pi}$ and $\mathfrak{q}(f_{GL(2)}, T) = \frac{N_{\mathrm{cond}} T^2}{(2\pi)^2}$; using the true degree-2 conductor alone cut MAE by \textbf{$14.2\times$}).
+  \item \textbf{Exact $2\pi$ Cancellation in $N_{\mathrm{KS}}$:} Matching mean zero spacing $\frac{2\pi}{N}$ of $U(N)$ to $\frac{2\pi}{\ln\mathfrak{q}(L,T)}$ cancels $2\pi$, giving $N_{\mathrm{KS}} = \ln\mathfrak{q}(L,T)$ (where $\mathfrak{q}(\zeta, T) = \frac{T}{2\pi}$ and $\mathfrak{q}(f_{GL(2)}, T) = \frac{N_{\mathrm{cond}} T^2}{(2\pi)^2}$; using the true degree-2 conductor alone cut MAE by $14.2\times$).
   \item \textbf{Two-Component Decomposition:} On $U(N \ge 4)$, $\hat{\xi}$ follows the logarithmic cascade law $\xi_{\mathrm{RMT}}(N) = -\frac{0.876}{\ln N + 1.739}$ ($2.2\times$ lower RMSE than any power law $-cN^{-\gamma}$, explaining why $\hat{\xi}(64) = -0.155$ stays strongly Weibull even at dimension $64$). At matched $N_{\mathrm{KS}}$, arithmetic $L$-functions satisfy
   \begin{equation}
     \xi_L(T) \;=\; \xi_{\mathrm{RMT}}\bigl(N_{\mathrm{KS}}(L,T)\bigr) + \Delta\xi_{\mathrm{arith}}(L,T), \qquad \Delta\xi_{\mathrm{arith}} < 0.
   \end{equation}
-  On $\zeta(\tfrac{1}{2}+it)$, $\Delta\xi_{\mathrm{arith}}$ shrinks $2.5\times$ from $-0.123$ ($T=10^5$) to $-0.039$ ($T=10^{10}$), merging into $U(N_{\mathrm{KS}})$---whereas elliptic curves \texttt{11a1} and \texttt{37a1} hover persistently around $\hat{\xi} \in [-0.377, -0.350]$, right on top of the self-dual TOI point $\xi(1/2) = -1/3$!
+  On $\zeta(\tfrac{1}{2}+it)$, $\Delta\xi_{\mathrm{arith}}$ shrinks $2.5\times$ from $-0.123$ ($T=10^5$) to $-0.039$ ($T=10^{10}$), merging into $U(N_{\mathrm{KS}})$---whereas elliptic curves \texttt{11a1} and \texttt{37a1} remain near $\hat{\xi} \in [-0.377, -0.350]$, directly astride the self-dual TOI point $\xi(1/2) = -1/3$.
 \end{enumerate}
 
 \begin{table}[t!]
@@ -180,9 +183,9 @@ Elliptic \texttt{37a1} rk 1 ($20\mathrm{k}$) & 19.73 & $-0.377$ & $\mathbf{-0.32
 \end{table}
 
 \subsection{Direct TOI Droplet Fitting via Minimum $I_{1/2}$ Estimation (Phases 2 \& 2B)}
-Does the TOI Droplet win merely by adding a third parameter? In Phase~2, we locked $\nu = 1/2$ ($\xi = -1/3$, leaving \textbf{only 2 parameters}: location $t_0$ and scale $s$, identical parameter count to Gumbel and FHK!) and minimized Hellinger distance $I_{1/2}$ on the training split. On raw maxima across all 15 cells, \textbf{2-parameter Self-Dual Curved TOI} beat 2P Gumbel by \textbf{+35.5\%} and 2P FHK by \textbf{+27.8\%}---and beat \textbf{3-parameter} GEV on $6/9$ $GL(2)$ cells (cutting Ramanujan $\Delta_{12}$ error in half: $0.0451 \to \mathbf{0.0220}$ at $T=20\mathrm{k}$!).
+Does the TOI Droplet win merely by adding a third parameter? In Phase~2, we locked $\nu = 1/2$ ($\xi = -1/3$, leaving \textbf{only 2 parameters}: location $t_0$ and scale $s$, matching the parameter count of Gumbel and FHK) and minimized Hellinger distance $I_{1/2}$ on the training split. On raw maxima across all 15 cells, \textbf{2-parameter Self-Dual Curved TOI} beat 2P Gumbel by \textbf{+35.5\%} and 2P FHK by \textbf{+27.8\%}, and beat \textbf{3-parameter} GEV on $6/9$ $GL(2)$ cells (cutting Ramanujan $\Delta_{12}$ error in half: $0.0451 \to \mathbf{0.0220}$ at $T=20\mathrm{k}$).
 
-In Phase~2B (Table~\ref{tab:phase2b} and Figure~\ref{fig:phase2bc}A), removing the parameter-free deterministic FHK secular drift $\mu_{\mathrm{FHK}}(t) = \ln N_{\mathrm{KS}}(t) - \frac{3}{4}\ln\ln N_{\mathrm{KS}}(t)$ identically for all models dropped mean KS error of \texttt{TOI\_Curved\_FreeNu\_3P}~\eqref{eq:curved_hemi} to \textbf{0.0261} (\textbf{+58.4\% vs.\ Gumbel}, \textbf{+49.3\% vs.\ FHK Bessel-$K_1$}, within $0.0026$ of 3P GEV's $0.0235$, and beating GEV outright on \texttt{11a1}($5\mathrm{k}, 20\mathrm{k}$) and $\zeta(10^9, 10^{11})$). Look at the inferred TOI shape $\xi(\hat{\nu})$ on \texttt{11a1}($20\mathrm{k}$): \textbf{$-0.333$}---literally $-\frac{1}{3}$ ($\hat{\nu} = 0.500$) to three decimal places!
+In Phase~2B (Table~\ref{tab:phase2b} and Figure~\ref{fig:phase2bc}A), removing the parameter-free deterministic FHK secular drift $\mu_{\mathrm{FHK}}(t) = \ln N_{\mathrm{KS}}(t) - \frac{3}{4}\ln\ln N_{\mathrm{KS}}(t)$ identically for all models dropped mean KS error of \texttt{TOI\_Curved\_FreeNu\_3P}~\eqref{eq:curved_hemi} to \textbf{0.0261} (\textbf{+58.4\% vs.\ Gumbel}, \textbf{+49.3\% vs.\ FHK Bessel-$K_1$}, within $0.0026$ of 3P GEV's $0.0235$, and beating GEV outright on \texttt{11a1}($5\mathrm{k}, 20\mathrm{k}$) and $\zeta(10^9, 10^{11})$). Notably, the inferred TOI shape $\xi(\hat{\nu})$ on \texttt{11a1}($20\mathrm{k}$) converged to $\mathbf{-0.333}$---matching $-\frac{1}{3}$ ($\hat{\nu} = 0.500$) to three decimal places.
 
 \begin{figure}[t!]
   \centering
@@ -195,7 +198,7 @@ In Phase~2B (Table~\ref{tab:phase2b} and Figure~\ref{fig:phase2bc}A), removing t
 
 Why do $GL(2)$ elliptic curves exhibit a substantially stronger Weibull ceiling ($\hat{\xi} \approx -0.35$) than $\zeta(s)$ ($\hat{\xi} \to -0.22$) and $U(N_{\mathrm{KS}})$ ($\hat{\xi} \approx -0.18$)?
 
-At each good prime $p \nmid N_{\mathrm{cond}}$, an elliptic curve $E/\mathbb{Q}$ carries a Frobenius conjugacy class in $SU(2)$ with \emph{two conjugate eigenangles} $e^{\pm i\alpha_p}$ ($a_p / \sqrt{p} = 2\cos\alpha_p$), governed across primes by the Sato--Tate measure $\frac{2}{\pi}\sin^2\alpha_p\,d\alpha_p$ (which satisfies the Rankin--Selberg unit-variance identity $\mathbb{E}_{\mathrm{ST}}[(2\cos\alpha_p)^2] = 1$, matching $GL(1)$'s bulk variance $\frac{1}{2}\sum p^{-1}$!). Setting $r = p^{-1/2}$ and $\psi = -t\ln p \bmod 2\pi$, the prime-$p$ local log-factor is
+At each good prime $p \nmid N_{\mathrm{cond}}$, an elliptic curve $E/\mathbb{Q}$ carries a Frobenius conjugacy class in $SU(2)$ with \emph{two conjugate eigenangles} $e^{\pm i\alpha_p}$ ($a_p / \sqrt{p} = 2\cos\alpha_p$), governed across primes by the Sato--Tate measure $\frac{2}{\pi}\sin^2\alpha_p\,d\alpha_p$ (which satisfies the Rankin--Selberg unit-variance identity $\mathbb{E}_{\mathrm{ST}}[(2\cos\alpha_p)^2] = 1$, matching $GL(1)$'s bulk variance $\frac{1}{2}\sum p^{-1}$). Setting $r = p^{-1/2}$ and $\psi = -t\ln p \bmod 2\pi$, the prime-$p$ local log-factor is
 \begin{equation}\label{eq:gl2_factor}
   \ell_p^{(2)}(\psi; \alpha_p) \;=\; -\frac{1}{2}\ln\Bigl[\bigl(1 - 2r\cos(\psi+\alpha_p) + r^2\bigr)\bigl(1 - 2r\cos(\psi-\alpha_p) + r^2\bigr)\Bigr].
 \end{equation}
@@ -205,14 +208,14 @@ Expanding the argument of~\eqref{eq:gl2_factor} in $u = \cos\psi \in [-1, 1]$ gi
 \begin{equation}\label{eq:belt}
   |\cos\alpha_p| \;<\; \frac{2 p^{-1/2}}{1 + p^{-1}},
 \end{equation}
-the two conjugate roots $e^{\pm i\alpha_p}$ straddle $+1$ and can \emph{never} align constructively for any real $t$; the maximum of $\ell_p^{(2)}(\psi; \alpha_p)$ bifurcates away from $\psi \in \{0, \pi\}$ and is strictly capped at
+the two conjugate roots $e^{\pm i\alpha_p}$ straddle $+1$ and cannot align constructively for any real $t$; the maximum of $\ell_p^{(2)}(\psi; \alpha_p)$ bifurcates away from $\psi \in \{0, \pi\}$ and is strictly capped at
 \begin{equation}\label{eq:cap}
   \max_{\psi \in [0, 2\pi)} \ell_p^{(2)}(\psi; \alpha_p) \;=\; -\ln\!\Bigl((1 - p^{-1})\sin\alpha_p\Bigr).
 \end{equation}
-In particular, at a supersingular prime $a_p = 0$ ($\alpha_p = \pi/2$), the $O(p^{-1/2})$ pole is \textbf{completely annihilated}, leaving only $-\ln(1 - p^{-1}) = O(p^{-1})$!
+In particular, at a supersingular prime $a_p = 0$ ($\alpha_p = \pi/2$), the $O(p^{-1/2})$ pole is \textbf{completely annihilated}, leaving only $-\ln(1 - p^{-1}) = O(p^{-1})$.
 \end{proposition}
 
-Look at how ubiquitous condition~\eqref{eq:belt} is at the dominant small primes: at $p=2$, $\frac{2r}{1+r^2} = \frac{\sqrt{2}}{1.5} = 0.9428$, which captures \textbf{86.3\% of the Sato--Tate measure}! And for elliptic curve \texttt{11a1} ($a_2 = -2, a_3 = -1, a_5 = +1$), $|\cos\alpha_p| = 0.707, 0.289, 0.224$ lies strictly inside the frustrated belt~\eqref{eq:belt} for \textbf{all three smallest primes $p=2, 3, 5$}!
+Condition~\eqref{eq:belt} dominates the smallest primes: at $p=2$, $\frac{2r}{1+r^2} = \frac{\sqrt{2}}{1.5} = 0.9428$, capturing \textbf{86.3\% of the Sato--Tate measure}. And for elliptic curve \texttt{11a1} ($a_2 = -2, a_3 = -1, a_5 = +1$), $|\cos\alpha_p| = 0.707, 0.289, 0.224$ lies strictly inside the frustrated belt~\eqref{eq:belt} for \textbf{all three smallest primes $p=2, 3, 5$}.
 
 \begin{table}[t!]
 \centering
@@ -232,22 +235,32 @@ $100\;(p \le 541)$ & $-0.162\;(1.06)$ & $-0.174\;(1.06)$ & $\mathbf{-0.223}\;(1.
 }
 \end{table}
 
-Table~\ref{tab:phase2c} and Figure~\ref{fig:phase2bc}B confirm both halves of this mechanism cleanly from first principles:
+Table~\ref{tab:phase2c} and Figure~\ref{fig:phase2bc}B confirm both halves of this mechanism from first principles:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
   \item \textbf{Oscillator Phase-Locking ($-0.168 \to -0.219$):} An RMT matrix of double dimension $U(2K)$ has $2K$ independent eigenangles (\texttt{GL2\_Indep2\_Ctrl}), whereas a degree-2 $L$-function locks both roots at prime $p$ to a \emph{single} time frequency $t\ln p$.
-  \item \textbf{Intra-Prime $SU(2)$ Frustration ($-0.219 \to -0.308 \text{ and } -0.363$ at identical bulk std $0.93$):} Replacing unfrustrated $GL(1)$ factors with fixed-curve $SU(2)$ Sato--Tate conjugate pairs---or the exact Frobenius traces of \texttt{11a1}---drives $\hat{\xi}$ directly into $[-0.36, -0.30]$, reproducing \texttt{11a1}'s full critical-line $L$-function exponent ($-0.355$) from just the first dozen primes!
+  \item \textbf{Intra-Prime $SU(2)$ Frustration ($-0.219 \to -0.308 \text{ and } -0.363$ at identical bulk std $0.93$):} Replacing unfrustrated $GL(1)$ factors with fixed-curve $SU(2)$ Sato--Tate conjugate pairs---or the exact Frobenius traces of \texttt{11a1}---drives $\hat{\xi}$ directly into $[-0.36, -0.30]$, reproducing \texttt{11a1}'s full critical-line $L$-function exponent ($-0.355$) from the first dozen primes.
 \end{enumerate}
 
 \section{Epilogue: Closing the Circle}
 
-From the Fisher--Rao tangent ball $ds^2 = \frac{1}{2}\operatorname{tr}(A^2)$ of Gaussians~\cite{rodriguez2012mat565} to the compact-support Hellinger Droplet $[1 - \beta\nu I_{1/2}]_+^{1/\nu}$ of the Theory of Inference~\cite{rodriguez2026toi}, the bridge between statistical geometry, random matrices, and prime numbers is not a metaphor. Asymptotic $N \to \infty$ theorems describe an infinite ocean that no telescope can ever reach; in the finite-conductor waters where arithmetic actually lives, the rogue waves of primes bend beneath a curved Hellinger sky.
+From the Fisher--Rao tangent ball $ds^2 = \frac{1}{2}\operatorname{tr}(A^2)$ of Gaussians~\cite{rodriguez2012mat565} to the compact-support Hellinger Droplet $[1 - \beta\nu I_{1/2}]_+^{1/\nu}$ of the Theory of Ignorance~\cite{rodriguez2003toi,rodriguez2026droplet}, the bridge between statistical geometry, random matrices, and prime numbers is structural rather than metaphorical. Asymptotic $N \to \infty$ theorems describe an infinite ocean beyond numerical reach; in the finite-conductor waters where arithmetic is actually observed, the rogue waves of primes bend beneath a curved Hellinger sky.
+
+\section*{Acknowledgments and Human--AI Collaboration Statement}
+
+This work was produced through a direct human--AI collaboration between Carlos C.\ Rodr\'iguez and Antigravity (powered by Google DeepMind's Gemini). Consistent with the registered methodology across this research program, C.~C.~Rodr\'iguez established the Theory of Ignorance (TOI), the bounded-information Droplet framework, and the artifact-controlled extreme-value pipeline, posed the guiding research questions, and adjudicated the theoretical architecture; Antigravity co-designed and committed all frozen pre-registration protocols prior to data generation, implemented the OpenMP C++17 and Python critical-line and Euler-product simulation engines, executed the hostile red-team ablations, co-derived Theorem~\ref{thm:toi_evt} and Proposition~\ref{prop:su2_bifurcation}, and co-authored the manuscript. In accordance with standard academic disclosure (cf.\ \texttt{arXiv:2603.13613}), the human author acknowledges Google's Gemini / Antigravity for accelerating the mathematical formalization, generating and auditing the Monte Carlo and critical-line campaigns, and assisting in the translation of the theoretical geometry into the final manuscript, and assumes full scholarly responsibility for the integrity and accuracy of the work.
 
 \begin{thebibliography}{9}
 \bibitem{rodriguez2012mat565}
-C.~C. Rodr\'iguez, \emph{The Fisher--Rao Metric and 0-Entropic Priors on the Manifold of $k$-Dimensional Gaussians}, MAT 565 Lecture Notes, University at Albany, SUNY (Nov 8, 2012), \url{https://omega0.xyz/omega8008/mat565/mat565Lecture.pdf}.
+C.~Rodr\'iguez, \emph{MAT565 Applied Statistics: Lecture Notes --- Complete Derivation of the 0-Entropic Prior for the $k$-dim Gaussians}, University at Albany, SUNY (Nov 8, 2012), \url{https://omega0.xyz/omega8008/mat565/mat565Lecture.pdf}.
 
-\bibitem{rodriguez2026toi}
-C.~C. Rodr\'iguez, \emph{The Theory of Inference: Entropic Priors, Conjugate Separations, and Self-Dual Droplets}, arXiv:2603.13613 (2026).
+\bibitem{rodriguez2003toi}
+C.~C. Rodr\'iguez, \emph{A Geometric Theory of Ignorance}, OMEGA Technical Report, University at Albany, SUNY (2003), \url{https://omega0.xyz/omega8008}.
+
+\bibitem{rodriguez2026droplet}
+C.~C. Rodr\'iguez, \emph{Robust Sequential Tracking via Bounded Information Geometry and Non-Parametric Field Actions}, arXiv:2603.13613 [stat.ML] (2026), \url{https://arxiv.org/abs/2603.13613}; companion talk and notes: \emph{TOI \& the Droplet}, Symposium on Probability and Entropy in Physics and Beyond, University at Albany (June 13, 2026), \url{https://github.com/zeugirdoR/TOI-droplet}.
+
+\bibitem{rodriguez2026cd}
+C.~C. Rodr\'iguez, \emph{An Artifact-Controlled Extreme-Value Atlas of Learning Dynamics}, manuscript and code repository (2026), \url{https://github.com/zeugirdoR/creative-diffusion}.
 
 \bibitem{fhk2012}
 Y.~V. Fyodorov, G.~A. Hiary, and J.~P. Keating, \emph{Freezing Transition, Characteristic Polynomials of Random Matrices, and the Riemann Zeta Function}, Phys.\ Rev.\ Lett.\ \textbf{108}, 170601 (2012).
@@ -256,10 +269,10 @@ Y.~V. Fyodorov, G.~A. Hiary, and J.~P. Keating, \emph{Freezing Transition, Chara
 J.~P. Keating and N.~C. Snaith, \emph{Random Matrix Theory and $\zeta(1/2+it)$}, Commun.\ Math.\ Phys.\ \textbf{214}, 57--89 (2000).
 
 \bibitem{ferrosegers2003}
-C.~A.~T. Ferro and J.~Segers, \emph{Inference for Clusters of Extreme Values}, J.\ R.\ Stat.\ Soc.\ B \textbf{65}, 545--556 (2003).
+C.~A.~T. Ferro and J.~Segers, \emph{Inference for Clusters of Extreme Values}, J.\ R.\ Stat.\ Soc.\ B \textbf{65}(2), 545--556 (2003).
 
 \bibitem{alpogesernau2026}
-L.~Alp\"oge and L.~Sernau, \emph{Formalization of the Classical and Dirichlet Generalized Riemann Hypotheses in Lean 4} (\texttt{lsernau/grh-lean}), November 2026.
+L.~Alp\"oge, Lean~4 formalization of the classical and Dirichlet Generalized Riemann Hypotheses (announced Nov 20, 2026; verified by the Lean FRO and Mathlib Initiative, Nov 21, 2026); condensed repository by L.~Sernau et al., \url{https://github.com/lsernau/grh-lean} (Nov 25, 2026).
 \end{thebibliography}
 
 \end{document}
