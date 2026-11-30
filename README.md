@@ -4,7 +4,8 @@
 [![Pre-Registered](https://img.shields.io/badge/Methodology-Pre--Registered%20%26%20Red--Teamed-success.svg)](PREREGISTRATION_PHASE1B_EVT.md)
 
 **Author:** Carlos C. Rodríguez ([omega0.xyz/omega8008](https://omega0.xyz/omega8008) · [github.com/zeugirdoR](https://github.com/zeugirdoR))  
-**Methodological Lineage:** [`creative-diffusion`](https://github.com/zeugirdoR/creative-diffusion) · [`wall-tail-selection`](https://github.com/zeugirdoR/wall-tail-selection) · Companion PQC Repo: [`droplet-lwe`](https://github.com/zeugirdoR/droplet-lwe)
+**Methodological Lineage:** [`creative-diffusion`](https://github.com/zeugirdoR/creative-diffusion) · [`wall-tail-selection`](https://github.com/zeugirdoR/wall-tail-selection) · Companion PQC Repo: [`droplet-lwe`](https://github.com/zeugirdoR/droplet-lwe)  
+**Manuscript Preprint (PDF & LaTeX):** [`paper/zeta_weibull_toi_preprint.pdf`](paper/zeta_weibull_toi_preprint.pdf) · [`paper/zeta_weibull_toi_preprint.tex`](paper/zeta_weibull_toi_preprint.tex)
 
 ![Convergence of zeta(1/2+it) onto Haar U(N_KS), Open-GRH GL(2) Arithmetic Excess, and Hostile Threshold Ablations](keating_snaith_arithmetic_excess.png)
 
@@ -57,6 +58,12 @@ To refute the objection that 3-parameter Weibull-GEV beat 2-parameter Gumbel/FHK
 - **2-Parameter Curved $I_{1/2}$ TOI Even Beats 3-Parameter GEV on Open-GRH $GL(2)$:** On **6 out of 9** $GL(2)$ cells (`Ramanujan_Delta` and `Elliptic_11a1`), 2-parameter Curved Self-Dual TOI outperformed 3-parameter `Weibull-GEV`, **cutting KS error in half on Ramanujan $\Delta_{12}$** (`0.0854 -> 0.0479` at $T=5\text{k}$; `0.0451 -> 0.0220` at $T=20\text{k}$), while 3-parameter Free-$\nu$ TOI beat GEV at high zeta heights ($T = 10^{11}$: `0.0172` vs. `0.0221`) and tracked GPD $\hat{\xi}$ across all 26 scales at **$r = 0.80$**.
 
 ![Phase-2 Fair 2-Parameter Self-Dual TOI Droplet Validation & TOI-EVT Bijection Check](phase2_toi_droplet_validation.png)
+
+### Phase 2B & 2C: Unified Curved-Hemisphere Free-$\nu$ TOI & First-Principles $SU(2)$ Sato–Tate Frustration ([`PHASE2BC_SCORECARD.md`](PHASE2BC_SCORECARD.md))
+- **Phase 2B (Secular FHK Detrending + Curved Hemisphere `[2 exp(-z^2/8) - 1]_+^(1/nu)`):** Subtracting the parameter-free deterministic FHK secular drift $\mu_{\text{FHK}}(t) = \ln N_{\text{KS}}(t) - \frac{3}{4}\ln\ln N_{\text{KS}}(t)$ identically for all models cuts mean held-out KS error of `TOI_Curved_FreeNu_3P` to **`0.0261` across all 15 cells** (**`+58.4%` vs. Gumbel**, **`+49.3%` vs. exact FHK Bessel-$K_1$**, beating 3-parameter GEV on `11a1(5k, 20k)` and `zeta(10^9, 10^11)`, and recovering $\xi(\hat{\nu}) = \mathbf{-0.333}$ on `11a1(20k)`).
+- **Phase 2C (Intra-Prime $SU(2)$ Sato–Tate Spike Bifurcation):** Whenever $|\cos\alpha_p| < \frac{2p^{-1/2}}{1+p^{-1}}$ (86% of Sato–Tate mass at $p=2$, and all three smallest primes $p=2,3,5$ on `11a1`), conjugate Frobenius roots $e^{\pm i\alpha_p}$ repel across $+1$, capping the per-prime spike at $-\ln((1 - p^{-1})\sin\alpha_p)$ and driving fixed-curve $SU(2)$ (`-0.308`) and exact `11a1` (`-0.363`) Euler products far deeper into the Weibull regime than matched-variance $GL(1)$ (`-0.219`) and $2K_P$-oscillator controls (`-0.168`).
+
+![Phase 2B Unified Curved-I1/2 TOI & Phase 2C First-Principles SU(2) Sato-Tate Dissection](phase2bc_unified_sato_tate.png)
 
 ---
 
