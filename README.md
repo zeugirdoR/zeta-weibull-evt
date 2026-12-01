@@ -73,6 +73,13 @@ To refute the objection that 3-parameter Weibull-GEV beat 2-parameter Gumbel/FHK
 
 ![Phase 3 All-d Langlands Tower, Open-GRH GL(3) Critical-Line Atlas, and TOI-Weil Prime-Only Zero Tomography](phase3_gld_tower_and_weil.png)
 
+### Phase 4: Unmasking Elliptic-Curve Murmurations, Single-Curve BSD Spectrometry ($r \in \{0,1,2,3\}$), and Mestre–TOI Conductor Bounds ([`PHASE4_MURMURATIONS_SCORECARD.md`](PHASE4_MURMURATIONS_SCORECARD.md))
+- **Exact Integer Mestre–TOI Minimal Conductors (`1.48x–2.20x` Tighter Than Fejér):** With zero free shape parameters, Self-Dual TOI ($\nu = 1/2$) proves conditional minimal conductors $N_{\min}(0) \ge \mathbf{10.39} \implies N_E \ge \mathbf{11}$ (`11a1`) and $N_{\min}(1) \ge \mathbf{36.09} \implies N_E \ge \mathbf{37}$ (`37a1`), tight to the exact integer minimal conductors over $\mathbb{Q}$, and improves Fejér up to $2.20\times$ at rank $4$ (`71,787` vs. `32,569`).
+- **Zero-Training Single-Curve BSD Rank Spectrometry (`771` Certified Semistable Isogeny Classes, $r \in \{0,1,2,3\}$):** At $p \le 199$ ($46$ primes, $U = 5.3$), zero-training `TOI_SelfDual_0P` achieves **`MAE = 0.0812`** (`95.9%` parity-blind / **`99.74%` parity-aware accuracy**), outperforming classical Fejér (`0.1115`), supervised Ridge ML (`0.1084`), and a 2-layer GELU neural network (`0.1620`).
+- **White-Box Origin of Murmurations (`r = 0.937`):** Supervised ML prime weights learned purely from $(N_E, a_p, r)$ training data recover the zero-parameter analytical TOI–Weil kernel $w_p^{\mathrm{TOI}}(U)$ at **Pearson $r = 0.908$ ($p \le 97$) and $r = 0.937$ ($p \le 199$)**.
+
+![Phase 4 White-Box Unmasking of Elliptic-Curve Murmurations & Single-Curve BSD Spectrometry](phase4_murmurations_and_bsd.png)
+
 ---
 
 ## 4. Repository Contents & Reproducing Everything (~6 Minutes Total on 24 Cores)
