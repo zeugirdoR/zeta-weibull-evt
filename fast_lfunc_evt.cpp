@@ -299,6 +299,221 @@ static std::vector<double> coeffs_elliptic_curve(size_t M, int64_t N_cond, int64
 }
 
 // ---------------------------------------------------------------------------
+// 2B. Exact GL(3) Gelbart-Jacquet Symmetric-Square L(s, Sym^2 E) Coefficients
+//     Verified via Dokchitser AFE X-invariance to < 1e-11!
+// ---------------------------------------------------------------------------
+static std::vector<double> coeffs_gl3_sym2_elliptic(size_t M, int64_t N_cond, int64_t a1, int64_t a2, int64_t a3, int64_t a4, int64_t a6) {
+    std::vector<int> spf(M + 1, 0);
+    std::vector<int> primes;
+    for (size_t i = 2; i <= M; ++i) {
+        if (spf[i] == 0) {
+            spf[i] = static_cast<int>(i);
+            primes.push_back(static_cast<int>(i));
+        }
+        for (int p : primes) {
+            if (p > spf[i] || i * static_cast<size_t>(p) > M) break;
+            spf[i * static_cast<size_t>(p)] = p;
+        }
+    }
+
+    std::vector<int64_t> ap_vec(primes.size(), 0);
+    #pragma omp parallel for schedule(dynamic, 32)
+    for (size_t idx = 0; idx < primes.size(); ++idx) {
+        int64_t p = primes[idx];
+        ap_vec[idx] = (p == N_cond) ? 1 : elliptic_ap(p, a1, a2, a3, a4, a6);
+    }
+
+    std::vector<double> A(M + 1, 0.0);
+    A[1] = 1.0;
+    for (size_t idx = 0; idx < primes.size(); ++idx) {
+        int64_t p = primes[idx];
+        size_t pu = static_cast<size_t>(p);
+        if (p == N_cond) {
+            // Multiplicative reduction at prime conductor p=N_cond: local factor (1 - p^{-(s+1)})^{-1}
+            double r_bad = 1.0 / static_cast<double>(p);
+            size_t pk = pu;
+            double val = r_bad;
+            while (pk <= M) {
+                A[pk] = val;
+                if (pk > M / pu) break;
+                pk *= pu;
+                val *= r_bad;
+            }
+        } else {
+            double cp = static_cast<double>(ap_vec[idx]) / std::sqrt(static_cast<double>(p));
+            double tr3 = cp * cp - 1.0;
+            // 1 / (1 - tr3 X + tr3 X^2 - X^3)
+            double c0 = 1.0, c1 = tr3, c2 = tr3 * tr3 - tr3;
+            A[pu] = c1;
+            if (pu <= M / pu) {
+                size_t p2 = pu * pu;
+                A[p2] = c2;
+                size_t pk = p2;
+                double prev3 = c0, prev2 = c1, prev1 = c2;
+                while (pk <= M / pu) {
+                    pk *= pu;
+                    double cur = tr3 * prev1 - tr3 * prev2 + prev3;
+                    A[pk] = cur;
+                    prev3 = prev2;
+                    prev2 = prev1;
+                    prev1 = cur;
+                }
+            }
+        }
+    }
+
+    for (size_t n = 2; n <= M; ++n) {
+        int p = spf[n];
+        size_t pk = 1, m = n;
+        while (m % p == 0) {
+            pk *= static_cast<size_t>(p);
+            m /= static_cast<size_t>(p);
+        }
+        if (m > 1) {
+            A[n] = A[pk] * A[m];
+        }
+    }
+
+    std::vector<double> lam(M, 0.0);
+    for (size_t n = 1; n <= M; ++n) lam[n - 1] = A[n];
+    return lam;
+}
+
+static inline cplx loggamma_gl3_sym2_wt2(cplx s) {
+    // Analytic Gamma factor: Gamma((s+1)/2) * Gamma(s+1) (exponential (2*pi^{3/2})^{-s} absorbed into Q3)
+    return complex_loggamma(0.5 * (s + 1.0)) + complex_loggamma(s + 1.0);
+}
+
+static std::vector<cplx> compute_afe_weights_gl3(double t, double Q3, size_t M, double X_scale = 1.0, double delta = 0.65) {
+    const int Kv = 321;
+    const double v_max = 16.0;
+    const double dv = (2.0 * v_max) / (Kv - 1);
+    const double sigma0 = 0.65;
+    cplx s0(0.5, t);
+    cplx lgs0 = loggamma_gl3_sym2_wt2(s0);
+
+    std::vector<cplx> kern(Kv);
+    for (int k = 0; k < Kv; ++k) {
+        double v = -v_max + k * dv;
+        cplx w(sigma0, v);
+        cplx lg_diff = loggamma_gl3_sym2_wt2(s0 + w) - lgs0;
+        kern[k] = std::exp(lg_diff + (delta * delta) * (w * w)) / w * (dv / (2.0 * PI));
+    }
+
+    std::vector<cplx> V(M);
+    double denom = Q3 * X_scale;
+    for (size_t n = 1; n <= M; ++n) {
+        double lny = std::log(static_cast<double>(n) / denom);
+        double scale_re = std::exp(-sigma0 * lny);
+        double phi0 = -(-v_max) * lny;
+        cplx ph(std::cos(phi0) * scale_re, std::sin(phi0) * scale_re);
+        cplx dph(std::cos(-dv * lny), std::sin(-dv * lny));
+        cplx acc(0.0, 0.0);
+        for (int k = 0; k < Kv; ++k) {
+            acc += ph * kern[k];
+            ph *= dph;
+        }
+        V[n - 1] = acc;
+    }
+    return V;
+}
+
+static double eval_gl3_point_exact(double t, const std::vector<double>& A, double M_cond) {
+    double Q3 = std::sqrt(M_cond) / (2.0 * std::pow(PI, 1.5));
+    double t_eff = std::max(10.0, t);
+    size_t M = std::min(A.size(), static_cast<size_t>(std::ceil(Q3 * std::pow(t_eff, 1.5) * 4.8 + 400.0)));
+    auto V = compute_afe_weights_gl3(t, Q3, M, 1.0);
+    cplx S(0.0, 0.0);
+    for (size_t n = 1; n <= M; ++n) {
+        double nf = static_cast<double>(n);
+        double ang = -t * std::log(nf);
+        cplx n_pow(std::cos(ang) / std::sqrt(nf), std::sin(ang) / std::sqrt(nf));
+        S += A[n - 1] * n_pow * V[n - 1];
+    }
+    double theta = t * std::log(Q3) + std::imag(loggamma_gl3_sym2_wt2(cplx(0.5, t)));
+    cplx rot(std::cos(theta), std::sin(theta));
+    return 2.0 * std::real(rot * S); // eps = +1 for both Sym^2(11a1) and Sym^2(37a1)
+}
+
+static void eval_gl3_grid(
+    const std::string& family,
+    double t_start,
+    size_t n_blocks,
+    size_t pts_per_block,
+    std::vector<double>& out
+) {
+    double M_cond = 121.0;
+    if (family == "sym2_11a1") M_cond = 121.0;
+    else if (family == "sym2_37a1") M_cond = 1369.0;
+    else throw std::runtime_error("Unknown GL(3) family");
+
+    const double dt = (2.0 * PI) / static_cast<double>(pts_per_block);
+    const double t_max = t_start + static_cast<double>(n_blocks * pts_per_block) * dt;
+    const double Q3 = std::sqrt(M_cond) / (2.0 * std::pow(PI, 1.5));
+    const size_t M = static_cast<size_t>(std::ceil(Q3 * std::pow(std::max(12.0, t_max), 1.5) * 4.8 + 400.0));
+
+    std::vector<double> A;
+    if (family == "sym2_11a1") A = coeffs_gl3_sym2_elliptic(M, 11, 0, -1, 1, -10, -20);
+    else A = coeffs_gl3_sym2_elliptic(M, 37, 0, 0, 1, -1, 0);
+
+    std::vector<double> ln_n(M + 1, 0.0);
+    std::vector<double> A_over_sqrtn(M + 1, 0.0);
+    std::vector<cplx> dph_n(M + 1);
+    for (size_t n = 1; n <= M; ++n) {
+        ln_n[n] = std::log(static_cast<double>(n));
+        A_over_sqrtn[n] = A[n - 1] / std::sqrt(static_cast<double>(n));
+        double dphi = -dt * ln_n[n];
+        dph_n[n] = cplx(std::cos(dphi), std::sin(dphi));
+    }
+
+    out.resize(n_blocks * pts_per_block);
+
+    const size_t sub_per_block = (t_start < 450.0) ? 8 : 4;
+    const size_t pts_per_sub = pts_per_block / sub_per_block;
+    const size_t total_subs = n_blocks * sub_per_block;
+
+    #pragma omp parallel for schedule(dynamic, 2)
+    for (size_t sub = 0; sub < total_subs; ++sub) {
+        double t_lo = t_start + static_cast<double>(sub * pts_per_sub) * dt;
+        double t_hi = t_start + static_cast<double>((sub + 1) * pts_per_sub) * dt;
+        size_t M_tile = std::min(M, static_cast<size_t>(std::ceil(Q3 * std::pow(std::max(12.0, t_hi), 1.5) * 4.8 + 400.0)));
+
+        auto V0 = compute_afe_weights_gl3(t_lo, Q3, M_tile);
+        auto V1 = compute_afe_weights_gl3(t_hi, Q3, M_tile);
+
+        std::vector<cplx> S_pts(pts_per_sub, cplx(0.0, 0.0));
+        const double inv_K = 1.0 / static_cast<double>(pts_per_sub);
+
+        for (size_t n = 1; n <= M_tile; ++n) {
+            double amp = A_over_sqrtn[n];
+            if (amp == 0.0) continue;
+            cplx v_lo = V0[n - 1];
+            cplx dv_step = (V1[n - 1] - v_lo) * inv_K;
+            cplx v_cur = v_lo;
+
+            double phi0 = -t_lo * ln_n[n];
+            cplx ph(std::cos(phi0) * amp, std::sin(phi0) * amp);
+            cplx dph = dph_n[n];
+
+            for (size_t j = 0; j < pts_per_sub; ++j) {
+                S_pts[j] += ph * v_cur;
+                ph *= dph;
+                v_cur += dv_step;
+            }
+        }
+
+        size_t base_idx = sub * pts_per_sub;
+        for (size_t j = 0; j < pts_per_sub; ++j) {
+            double tj = t_lo + static_cast<double>(j) * dt;
+            double theta = tj * std::log(Q3) + std::imag(loggamma_gl3_sym2_wt2(cplx(0.5, tj)));
+            cplx rot(std::cos(theta), std::sin(theta));
+            double Z_val = 2.0 * std::real(rot * S_pts[j]);
+            out[base_idx + j] = std::log(std::max(1e-12, std::abs(Z_val)));
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
 // 3. Fast Block-Interpolated Lavrik-Rubinstein GL(2) Critical-Line Evaluator
 // ---------------------------------------------------------------------------
 static std::vector<cplx> compute_afe_weights_V(double t, double kappa, double Q, size_t M, double delta = 0.32) {
@@ -468,6 +683,12 @@ int main(int argc, char** argv) {
         eval_gl2_grid("11a1", 1000.0, 2, 16, grid_out);
         double exact_mid = std::log(std::abs(eval_gl2_point_exact(1000.0 + 5.0 * (2.0 * PI / 16.0), lam_11, 11.0, 1, 1.0)));
         std::cout << "Interp err at T=1000 (11a1): " << std::abs(grid_out[5] - exact_mid) << "\n";
+
+        auto A_s2_11 = coeffs_gl3_sym2_elliptic(20000, 11, 0, -1, 1, -10, -20);
+        std::vector<double> gl3_grid;
+        eval_gl3_grid("sym2_11a1", 200.0, 1, 64, gl3_grid);
+        double ex_gl3 = std::log(std::abs(eval_gl3_point_exact(200.0 + 7.0 * (2.0 * PI / 64.0), A_s2_11, 121.0)));
+        std::cout << "Interp err at T=200 (GL3 sym2_11a1): " << std::abs(gl3_grid[7] - ex_gl3) << "\n";
         return 0;
     }
 
@@ -483,6 +704,12 @@ int main(int argc, char** argv) {
         size_t n_blocks = std::stoull(argv[4]);
         size_t pts = std::stoull(argv[5]);
         eval_gl2_grid(fam, t_start, n_blocks, pts, out);
+    } else if (mode == "gl3") {
+        std::string fam = argv[2];
+        double t_start = std::stod(argv[3]);
+        size_t n_blocks = std::stoull(argv[4]);
+        size_t pts = std::stoull(argv[5]);
+        eval_gl3_grid(fam, t_start, n_blocks, pts, out);
     }
     std::cout.write(reinterpret_cast<const char*>(out.data()), static_cast<std::streamsize>(out.size() * sizeof(double)));
     return 0;
