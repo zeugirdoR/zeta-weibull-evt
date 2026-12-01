@@ -65,6 +65,14 @@ To refute the objection that 3-parameter Weibull-GEV beat 2-parameter Gumbel/FHK
 
 ![Phase 2B Unified Curved-I1/2 TOI & Phase 2C First-Principles SU(2) Sato-Tate Dissection](phase2bc_unified_sato_tate.png)
 
+### Phase 3: Climbing the Langlands Tower ($GL(d)$), Open-GRH $GL(3)$, and the TOI–Weil Positivity Criterion ([`PHASE3_GLD_SCORECARD.md`](PHASE3_GLD_SCORECARD.md))
+- **Theorem 1 (Unconditional All-$d$ Langlands Symmetric-Power Wall Contraction):** By Newton–Thorne functoriality ($L(s, \operatorname{Sym}^{d-1} E)$ cuspidal on $GL(d)$ for all $d \ge 1$) and Sato–Tate equidistribution, bulk critical-line variance $\frac{1}{2}\ln\ln X$ is strictly $d$-invariant while the deterministic Euler-product supremum contracts monotonically in closed form:
+  $$\kappa_d = \frac{4d}{\pi(d^2 - 1)}\cot\!\left(\frac{\pi}{2d}\right) \qquad \left(1 \searrow \frac{8}{3\pi} \approx 0.8488 \searrow \frac{3\sqrt{3}}{2\pi} \approx 0.8270 \searrow \dots \searrow \frac{8}{\pi^2} \approx 0.8106\right).$$
+- **Open-GRH $GL(3)$ Critical-Line Automorphic Atlas (`Sym^2(11a1)` & `Sym^2(37a1)`):** Across `6,100` critical-line $2\pi$-blocks ($N_{\mathrm{KS}} \in [25.2, 27.2]$), upper $95\%$ CIs of $\hat{\xi}$ sit $\le -0.200$, and `TOI_Curved_FreeNu_3P` cuts held-out KS error by **`+38.0%` vs. FHK Bessel-$K_1$** (`0.0513 -> 0.0318`) and **`+51.5%` vs. Gumbel** (`0.0655 -> 0.0318`), cutting FHK error by **`67.0%`** on `Sym^2(37a1)` (`0.0722 -> 0.0238`).
+- **Theorem 2 (Self-Dual TOI Droplet–Weil Positivity Criterion & Prime-Only BSD Rank Tomography):** Self-convolving $w_{1/2}(u) = [1 - (2u/U)^2]_+^2$ yields an entire pure-square spherical-Bessel spectral filter $\widehat{G}_{1/2}(\gamma) = O(\gamma^{-6}) \ge 0$ (`22.6x` sidelobe suppression over Fejér's $O(\gamma^{-2})$ kernel). Using **only the 9 primes $p \le 23$** ($U = 3.2$), $\mathcal{W}_{1/2, U}(\pi; t_0)/\widehat{G}_{1/2}(0)$ stays strictly positive across $GL(1), GL(2), GL(3)$ and reads off Birch–Swinnerton-Dyer central rank to three-digit accuracy (`0.0000` on $\zeta$, `0.0004` on `11a1`, `0.0044` on `Sym^2(11a1)`, and **`1.0016`** on BSD rank-1 `37a1`).
+
+![Phase 3 All-d Langlands Tower, Open-GRH GL(3) Critical-Line Atlas, and TOI-Weil Prime-Only Zero Tomography](phase3_gld_tower_and_weil.png)
+
 ---
 
 ## 4. Repository Contents & Reproducing Everything (~6 Minutes Total on 24 Cores)

@@ -221,7 +221,7 @@ static int64_t mod_pow(int64_t base, int64_t exp, int64_t mod) {
     return res;
 }
 
-static int64_t elliptic_ap(int64_t p, int64_t a1, int64_t a2, int64_t a3, int64_t a4, int64_t a6) {
+static int64_t elliptic_ap_naive(int64_t p, int64_t a1, int64_t a2, int64_t a3, int64_t a4, int64_t a6) {
     int64_t cnt = 1;
     for (int64_t x = 0; x < p; ++x) {
         int64_t b = (a1 * x + a3) % p;
@@ -239,6 +239,197 @@ static int64_t elliptic_ap(int64_t p, int64_t a1, int64_t a2, int64_t a3, int64_
         }
     }
     return p + 1 - cnt;
+}
+
+struct ECPt {
+    int64_t x, y;
+    bool inf;
+};
+
+static inline int64_t mod_norm(int64_t a, int64_t p) {
+    a %= p;
+    return (a < 0) ? (a + p) : a;
+}
+
+static inline int64_t mod_mul(int64_t a, int64_t b, int64_t p) {
+    return static_cast<int64_t>((static_cast<__int128_t>(a) * b) % p);
+}
+
+static inline int64_t mod_inv(int64_t a, int64_t p) {
+    int64_t t = 0, newt = 1;
+    int64_t r = p, newr = mod_norm(a, p);
+    while (newr != 0) {
+        int64_t q = r / newr;
+        int64_t tmp = t - q * newt; t = newt; newt = tmp;
+        tmp = r - q * newr; r = newr; newr = tmp;
+    }
+    return (t < 0) ? (t + p) : t;
+}
+
+static ECPt ec_add(const ECPt& P, const ECPt& Q, int64_t A, int64_t p) {
+    if (P.inf) return Q;
+    if (Q.inf) return P;
+    if (P.x == Q.x) {
+        if ((P.y + Q.y) % p == 0) return {0, 0, true};
+        if (P.y == 0) return {0, 0, true};
+        int64_t num = (3 * mod_mul(P.x, P.x, p) + A) % p;
+        int64_t den = mod_inv((2 * P.y) % p, p);
+        int64_t lam = mod_mul(num, den, p);
+        int64_t x3 = mod_norm(mod_mul(lam, lam, p) - 2 * P.x, p);
+        int64_t y3 = mod_norm(mod_mul(lam, P.x - x3, p) - P.y, p);
+        return {x3, y3, false};
+    }
+    int64_t num = mod_norm(Q.y - P.y, p);
+    int64_t den = mod_inv(mod_norm(Q.x - P.x, p), p);
+    int64_t lam = mod_mul(num, den, p);
+    int64_t x3 = mod_norm(mod_mul(lam, lam, p) - P.x - Q.x, p);
+    int64_t y3 = mod_norm(mod_mul(lam, P.x - x3, p) - P.y, p);
+    return {x3, y3, false};
+}
+
+static ECPt ec_mul(ECPt P, int64_t k, int64_t A, int64_t p) {
+    if (k == 0 || P.inf) return {0, 0, true};
+    if (k < 0) {
+        P.y = (P.y == 0) ? 0 : (p - P.y);
+        k = -k;
+    }
+    ECPt R = {0, 0, true};
+    while (k > 0) {
+        if (k & 1) R = ec_add(R, P, A, p);
+        P = ec_add(P, P, A, p);
+        k >>= 1;
+    }
+    return R;
+}
+
+static int64_t gcd_i64(int64_t a, int64_t b) {
+    while (b != 0) { int64_t t = a % b; a = b; b = t; }
+    return a;
+}
+
+static int64_t exact_point_order(const ECPt& P, int64_t N_mult, int64_t A, int64_t p) {
+    int64_t ord = N_mult;
+    int64_t m = N_mult;
+    for (int64_t q = 2; q * q <= m; ++q) {
+        if (m % q == 0) {
+            while (m % q == 0) m /= q;
+            while (ord % q == 0 && ec_mul(P, ord / q, A, p).inf) {
+                ord /= q;
+            }
+        }
+    }
+    if (m > 1) {
+        while (ord % m == 0 && ec_mul(P, ord / m, A, p).inf) {
+            ord /= m;
+        }
+    }
+    return ord;
+}
+
+// Mestre-Shanks O(p^{1/4}) exact Frobenius trace a_p
+static int64_t elliptic_ap(int64_t p, int64_t a1, int64_t a2, int64_t a3, int64_t a4, int64_t a6) {
+    if (p < 500) {
+        return elliptic_ap_naive(p, a1, a2, a3, a4, a6);
+    }
+    // Transform general Weierstrass to short Weierstrass Y^2 = X^3 + A0 X + B0 mod p
+    int64_t b2 = mod_norm(a1 * a1 + 4 * a2, p);
+    int64_t b4 = mod_norm(a1 * a3 + 2 * a4, p);
+    int64_t b6 = mod_norm(a3 * a3 + 4 * a6, p);
+    int64_t c4 = mod_norm(mod_mul(b2, b2, p) - 24 * b4, p);
+    int64_t c6 = mod_norm(-mod_mul(b2, mod_mul(b2, b2, p), p) + 36 * mod_mul(b2, b4, p) - 216 * b6, p);
+    int64_t A0 = mod_norm(-27 * c4, p);
+    int64_t B0 = mod_norm(-54 * c6, p);
+    // Check singular mod p (bad reduction)
+    int64_t disc_sw = mod_norm(4 * mod_mul(A0, mod_mul(A0, A0, p), p) + 27 * mod_mul(B0, B0, p), p);
+    if (disc_sw == 0) {
+        return elliptic_ap_naive(p, a1, a2, a3, a4, a6);
+    }
+
+    int64_t H = static_cast<int64_t>(2.0 * std::sqrt(static_cast<double>(p)));
+    int64_t lo = p + 1 - H;
+    int64_t hi = p + 1 + H;
+    int64_t step = static_cast<int64_t>(std::ceil(std::sqrt(static_cast<double>(2 * H + 1))));
+
+    int64_t lcm_pos = 1, lcm_neg = 1;
+
+    for (int64_t x0 = 1; x0 < p; ++x0) {
+        int64_t r = mod_norm(mod_mul(mod_mul(x0, x0, p) + A0, x0, p) + B0, p);
+        if (r == 0) continue;
+        int64_t leg = mod_pow(r, (p - 1) / 2, p); // 1 or p-1
+
+        // Isomorphic curve E_r: Y'^2 = X'^3 + (A0 r^2) X' + (B0 r^3) with point P = (r x0, r^2)
+        int64_t r2 = mod_mul(r, r, p);
+        int64_t r3 = mod_mul(r2, r, p);
+        int64_t Ar = mod_mul(A0, r2, p);
+        ECPt P = {mod_mul(r, x0, p), r2, false};
+
+        // Baby-step Giant-step around p + 1: find j*step + i in [-H, H] with (p + 1 + j*step + i) P = O
+        // Baby steps: i*P for i = 0 .. step - 1
+        std::vector<std::pair<int64_t, int>> baby;
+        baby.reserve(static_cast<size_t>(step));
+        ECPt cur = {0, 0, true};
+        for (int i = 0; i < step; ++i) {
+            if (!cur.inf) baby.push_back({cur.x, i});
+            cur = ec_add(cur, P, Ar, p);
+        }
+        std::sort(baby.begin(), baby.end());
+
+        ECPt baseP = ec_mul(P, p + 1, Ar, p);
+        ECPt giantStep = ec_mul(P, step, Ar, p);
+        int64_t j_max = (H + step) / step;
+
+        int64_t found_N = -1;
+        ECPt Qpos = baseP;
+        ECPt Qneg = baseP;
+        ECPt negGiant = giantStep;
+        if (!negGiant.inf && negGiant.y != 0) negGiant.y = p - negGiant.y;
+
+        for (int64_t j = 0; j <= j_max && found_N < 0; ++j) {
+            for (int sgn = 0; sgn < (j == 0 ? 1 : 2) && found_N < 0; ++sgn) {
+                const ECPt& Q = (sgn == 0) ? Qpos : Qneg;
+                int64_t j_signed = (sgn == 0) ? j : -j;
+                if (Q.inf) {
+                    int64_t cand = p + 1 + j_signed * step;
+                    if (cand >= lo && cand <= hi) { found_N = cand; break; }
+                } else {
+                    auto it = std::lower_bound(baby.begin(), baby.end(), std::make_pair(Q.x, -1));
+                    while (it != baby.end() && it->first == Q.x) {
+                        int i = it->second;
+                        // Q.x == (i*P).x means Q == +- i*P -> (p + 1 + j_signed*step -+ i) P = O
+                        for (int isgn : {-1, 1}) {
+                            int64_t cand = p + 1 + j_signed * step + isgn * i;
+                            if (cand >= lo && cand <= hi && ec_mul(P, cand, Ar, p).inf) {
+                                found_N = cand;
+                                break;
+                            }
+                        }
+                        if (found_N > 0) break;
+                        ++it;
+                    }
+                }
+            }
+            Qpos = ec_add(Qpos, giantStep, Ar, p);
+            Qneg = ec_add(Qneg, negGiant, Ar, p);
+        }
+
+        if (found_N > 0) {
+            int64_t d = exact_point_order(P, found_N, Ar, p);
+            if (leg == 1) {
+                lcm_pos = (lcm_pos / gcd_i64(lcm_pos, d)) * d;
+                int64_t first_m = ((lo + lcm_pos - 1) / lcm_pos) * lcm_pos;
+                if (first_m <= hi && first_m + lcm_pos > hi) {
+                    return p + 1 - first_m;
+                }
+            } else {
+                lcm_neg = (lcm_neg / gcd_i64(lcm_neg, d)) * d;
+                int64_t first_m = ((lo + lcm_neg - 1) / lcm_neg) * lcm_neg;
+                if (first_m <= hi && first_m + lcm_neg > hi) {
+                    return first_m - (p + 1);
+                }
+            }
+        }
+    }
+    return elliptic_ap_naive(p, a1, a2, a3, a4, a6);
 }
 
 static std::vector<double> coeffs_elliptic_curve(size_t M, int64_t N_cond, int64_t a1, int64_t a2, int64_t a3, int64_t a4, int64_t a6) {
@@ -435,6 +626,67 @@ static double eval_gl3_point_exact(double t, const std::vector<double>& A, doubl
     return 2.0 * std::real(rot * S); // eps = +1 for both Sym^2(11a1) and Sym^2(37a1)
 }
 
+struct PhiTableGL3 {
+    double u_min;
+    double inv_du;
+    std::vector<cplx> tab; // size N_TAB + 4
+
+    void build(double t, double Q3, double u_lo, double u_hi, double delta = 0.65) {
+        const int Kv = 321;
+        const double v_max = 16.0;
+        const double dv = (2.0 * v_max) / (Kv - 1);
+        const double sigma0 = 0.65;
+        cplx s0(0.5, t);
+        cplx lgs0 = loggamma_gl3_sym2_wt2(s0);
+
+        cplx kern[Kv];
+        for (int k = 0; k < Kv; ++k) {
+            double v = -v_max + k * dv;
+            cplx w(sigma0, v);
+            cplx lg_diff = loggamma_gl3_sym2_wt2(s0 + w) - lgs0;
+            kern[k] = std::exp(lg_diff + (delta * delta) * (w * w)) / w * (dv / (2.0 * PI));
+        }
+
+        const int N_TAB = 4096;
+        u_min = u_lo - 0.05;
+        double u_span = (u_hi + 0.05) - u_min;
+        double du = u_span / N_TAB;
+        inv_du = 1.0 / du;
+        tab.resize(N_TAB + 4);
+
+        for (int idx = 0; idx < N_TAB + 4; ++idx) {
+            double lny = u_min + (idx - 1) * du;
+            double scale_re = std::exp(-sigma0 * lny);
+            double phi0 = v_max * lny;
+            cplx ph(std::cos(phi0) * scale_re, std::sin(phi0) * scale_re);
+            cplx dph(std::cos(-dv * lny), std::sin(-dv * lny));
+            cplx acc(0.0, 0.0);
+            for (int k = 0; k < Kv; ++k) {
+                acc += ph * kern[k];
+                ph *= dph;
+            }
+            tab[idx] = acc;
+        }
+    }
+
+    inline cplx eval(double lny) const {
+        double pos = (lny - u_min) * inv_du;
+        int i = static_cast<int>(std::floor(pos));
+        double f = pos - static_cast<double>(i);
+        // 4-point cubic Lagrange around tab[i+1], tab[i+2]
+        const cplx& y0 = tab[i];
+        const cplx& y1 = tab[i + 1];
+        const cplx& y2 = tab[i + 2];
+        const cplx& y3 = tab[i + 3];
+        double fm1 = f - 1.0, fm2 = f - 2.0, fp1 = f + 1.0;
+        double w0 = -f * fm1 * fm2 * (1.0 / 6.0);
+        double w1 = fp1 * fm1 * fm2 * 0.5;
+        double w2 = -fp1 * f * fm2 * 0.5;
+        double w3 = fp1 * f * fm1 * (1.0 / 6.0);
+        return w0 * y0 + w1 * y1 + w2 * y2 + w3 * y3;
+    }
+};
+
 static void eval_gl3_grid(
     const std::string& family,
     double t_start,
@@ -450,6 +702,8 @@ static void eval_gl3_grid(
     const double dt = (2.0 * PI) / static_cast<double>(pts_per_block);
     const double t_max = t_start + static_cast<double>(n_blocks * pts_per_block) * dt;
     const double Q3 = std::sqrt(M_cond) / (2.0 * std::pow(PI, 1.5));
+    const double log_Q3 = std::log(Q3);
+    // With delta = 0.65, |V(n)| < 1e-8 for n > 4.8 * Q3 * t^{3/2}
     const size_t M = static_cast<size_t>(std::ceil(Q3 * std::pow(std::max(12.0, t_max), 1.5) * 4.8 + 400.0));
 
     std::vector<double> A;
@@ -459,10 +713,12 @@ static void eval_gl3_grid(
     std::vector<double> ln_n(M + 1, 0.0);
     std::vector<double> A_over_sqrtn(M + 1, 0.0);
     std::vector<cplx> dph_n(M + 1);
+    #pragma omp parallel for schedule(static)
     for (size_t n = 1; n <= M; ++n) {
-        ln_n[n] = std::log(static_cast<double>(n));
+        double lnn = std::log(static_cast<double>(n));
+        ln_n[n] = lnn;
         A_over_sqrtn[n] = A[n - 1] / std::sqrt(static_cast<double>(n));
-        double dphi = -dt * ln_n[n];
+        double dphi = -dt * lnn;
         dph_n[n] = cplx(std::cos(dphi), std::sin(dphi));
     }
 
@@ -472,43 +728,61 @@ static void eval_gl3_grid(
     const size_t pts_per_sub = pts_per_block / sub_per_block;
     const size_t total_subs = n_blocks * sub_per_block;
 
-    #pragma omp parallel for schedule(dynamic, 2)
-    for (size_t sub = 0; sub < total_subs; ++sub) {
-        double t_lo = t_start + static_cast<double>(sub * pts_per_sub) * dt;
-        double t_hi = t_start + static_cast<double>((sub + 1) * pts_per_sub) * dt;
-        size_t M_tile = std::min(M, static_cast<size_t>(std::ceil(Q3 * std::pow(std::max(12.0, t_hi), 1.5) * 4.8 + 400.0)));
-
-        auto V0 = compute_afe_weights_gl3(t_lo, Q3, M_tile);
-        auto V1 = compute_afe_weights_gl3(t_hi, Q3, M_tile);
-
-        std::vector<cplx> S_pts(pts_per_sub, cplx(0.0, 0.0));
+    #pragma omp parallel
+    {
+        PhiTableGL3 tab0, tab1;
+        std::vector<cplx> S_pts(pts_per_sub);
         const double inv_K = 1.0 / static_cast<double>(pts_per_sub);
 
-        for (size_t n = 1; n <= M_tile; ++n) {
-            double amp = A_over_sqrtn[n];
-            if (amp == 0.0) continue;
-            cplx v_lo = V0[n - 1];
-            cplx dv_step = (V1[n - 1] - v_lo) * inv_K;
-            cplx v_cur = v_lo;
+        #pragma omp for schedule(dynamic, 4)
+        for (size_t sub = 0; sub < total_subs; ++sub) {
+            double t_lo = t_start + static_cast<double>(sub * pts_per_sub) * dt;
+            double t_hi = t_start + static_cast<double>((sub + 1) * pts_per_sub) * dt;
+            size_t M_tile = std::min(M, static_cast<size_t>(std::ceil(Q3 * std::pow(std::max(12.0, t_hi), 1.5) * 4.8 + 400.0)));
 
-            double phi0 = -t_lo * ln_n[n];
-            cplx ph(std::cos(phi0) * amp, std::sin(phi0) * amp);
-            cplx dph = dph_n[n];
+            double u_lo = -log_Q3;
+            double u_hi = ln_n[M_tile] - log_Q3;
+            tab0.build(t_lo, Q3, u_lo, u_hi, 0.65);
+            tab1.build(t_hi, Q3, u_lo, u_hi, 0.65);
 
-            for (size_t j = 0; j < pts_per_sub; ++j) {
-                S_pts[j] += ph * v_cur;
-                ph *= dph;
-                v_cur += dv_step;
+            // Find tight effective cutoff where |V| drops below 1e-7
+            size_t M_eff = M_tile;
+            while (M_eff > 64) {
+                double u = ln_n[M_eff] - log_Q3;
+                if (std::norm(tab1.eval(u)) > 1e-14 || std::norm(tab0.eval(u)) > 1e-14) break;
+                M_eff -= 32;
             }
-        }
+            M_eff = std::min(M_tile, M_eff + 32);
 
-        size_t base_idx = sub * pts_per_sub;
-        for (size_t j = 0; j < pts_per_sub; ++j) {
-            double tj = t_lo + static_cast<double>(j) * dt;
-            double theta = tj * std::log(Q3) + std::imag(loggamma_gl3_sym2_wt2(cplx(0.5, tj)));
-            cplx rot(std::cos(theta), std::sin(theta));
-            double Z_val = 2.0 * std::real(rot * S_pts[j]);
-            out[base_idx + j] = std::log(std::max(1e-12, std::abs(Z_val)));
+            std::fill(S_pts.begin(), S_pts.end(), cplx(0.0, 0.0));
+
+            for (size_t n = 1; n <= M_eff; ++n) {
+                double amp = A_over_sqrtn[n];
+                if (amp == 0.0) continue;
+                double lny = ln_n[n] - log_Q3;
+                cplx v_lo = tab0.eval(lny);
+                cplx dv_step = (tab1.eval(lny) - v_lo) * inv_K;
+                cplx v_cur = v_lo;
+
+                double phi0 = -t_lo * ln_n[n];
+                cplx ph(std::cos(phi0) * amp, std::sin(phi0) * amp);
+                cplx dph = dph_n[n];
+
+                for (size_t j = 0; j < pts_per_sub; ++j) {
+                    S_pts[j] += ph * v_cur;
+                    ph *= dph;
+                    v_cur += dv_step;
+                }
+            }
+
+            size_t base_idx = sub * pts_per_sub;
+            for (size_t j = 0; j < pts_per_sub; ++j) {
+                double tj = t_lo + static_cast<double>(j) * dt;
+                double theta = tj * log_Q3 + std::imag(loggamma_gl3_sym2_wt2(cplx(0.5, tj)));
+                cplx rot(std::cos(theta), std::sin(theta));
+                double Z_val = 2.0 * std::real(rot * S_pts[j]);
+                out[base_idx + j] = std::log(std::max(1e-12, std::abs(Z_val)));
+            }
         }
     }
 }
@@ -684,11 +958,24 @@ int main(int argc, char** argv) {
         double exact_mid = std::log(std::abs(eval_gl2_point_exact(1000.0 + 5.0 * (2.0 * PI / 16.0), lam_11, 11.0, 1, 1.0)));
         std::cout << "Interp err at T=1000 (11a1): " << std::abs(grid_out[5] - exact_mid) << "\n";
 
-        auto A_s2_11 = coeffs_gl3_sym2_elliptic(20000, 11, 0, -1, 1, -10, -20);
+        auto A_s2_11 = coeffs_gl3_sym2_elliptic(250000, 11, 0, -1, 1, -10, -20);
         std::vector<double> gl3_grid;
         eval_gl3_grid("sym2_11a1", 200.0, 1, 64, gl3_grid);
         double ex_gl3 = std::log(std::abs(eval_gl3_point_exact(200.0 + 7.0 * (2.0 * PI / 64.0), A_s2_11, 121.0)));
-        std::cout << "Interp err at T=200 (GL3 sym2_11a1): " << std::abs(gl3_grid[7] - ex_gl3) << "\n";
+        std::cout << "Interp err at T=200  (GL3 sym2_11a1): " << std::abs(gl3_grid[7] - ex_gl3) << "\n";
+        eval_gl3_grid("sym2_11a1", 1200.0, 1, 64, gl3_grid);
+        double ex_gl3_hi = std::log(std::abs(eval_gl3_point_exact(1200.0 + 7.0 * (2.0 * PI / 64.0), A_s2_11, 121.0)));
+        std::cout << "Interp err at T=1200 (GL3 sym2_11a1): " << std::abs(gl3_grid[7] - ex_gl3_hi) << "\n";
+
+        int mismatches = 0;
+        for (int64_t p = 503; p < 4000; p += 2) {
+            bool is_p = true;
+            for (int64_t d = 3; d * d <= p; d += 2) if (p % d == 0) { is_p = false; break; }
+            if (!is_p) continue;
+            if (elliptic_ap(p, 0, -1, 1, -10, -20) != elliptic_ap_naive(p, 0, -1, 1, -10, -20)) ++mismatches;
+            if (elliptic_ap(p, 0, 0, 1, -1, 0) != elliptic_ap_naive(p, 0, 0, 1, -1, 0)) ++mismatches;
+        }
+        std::cout << "BSGS vs naive ap mismatches (500 < p < 4000): " << mismatches << "\n";
         return 0;
     }
 

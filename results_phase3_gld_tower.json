@@ -1,0 +1,275 @@
+{
+  "part3a_langlands_tower": {
+    "1": {
+      "theo_kappa_d": 1.0,
+      "Sym_SatoTate": {
+        "bulk_std": 1.0316,
+        "theta": 0.2521,
+        "gpd_xi": -0.1991,
+        "ci95": [
+          -0.2209,
+          -0.1723
+        ],
+        "wall_ratio_kappa": 1.0
+      },
+      "Sym_11a1_Exact": {
+        "bulk_std": 1.0316,
+        "theta": 0.2521,
+        "gpd_xi": -0.1991,
+        "ci95": [
+          -0.2209,
+          -0.1723
+        ],
+        "wall_ratio_kappa": 1.0
+      },
+      "Generic_Haar_SUd": {
+        "bulk_std": 1.0316,
+        "theta": 0.2521,
+        "gpd_xi": -0.1991,
+        "ci95": [
+          -0.2209,
+          -0.1723
+        ],
+        "wall_ratio_kappa": 1.0
+      }
+    },
+    "2": {
+      "theo_kappa_d": 0.84883,
+      "Sym_SatoTate": {
+        "wall_ratio_kappa": 0.736,
+        "bulk_std": 1.0532,
+        "gpd_xi": -0.2211,
+        "ci95": [
+          -0.2469,
+          -0.1954
+        ]
+      },
+      "Sym_11a1_Exact": {
+        "bulk_std": 1.005,
+        "theta": 0.2847,
+        "gpd_xi": -0.2422,
+        "ci95": [
+          -0.2808,
+          -0.2221
+        ],
+        "wall_ratio_kappa": 0.6628
+      },
+      "Generic_Haar_SUd": {
+        "wall_ratio_kappa": 0.741,
+        "bulk_std": 1.0649,
+        "gpd_xi": -0.2307,
+        "ci95": [
+          -0.2515,
+          -0.2099
+        ]
+      }
+    },
+    "3": {
+      "theo_kappa_d": 0.82699,
+      "Sym_SatoTate": {
+        "wall_ratio_kappa": 0.8089,
+        "bulk_std": 1.1245,
+        "gpd_xi": -0.2558,
+        "ci95": [
+          -0.2772,
+          -0.2344
+        ]
+      },
+      "Sym_11a1_Exact": {
+        "bulk_std": 0.8906,
+        "theta": 0.2952,
+        "gpd_xi": -0.1706,
+        "ci95": [
+          -0.2442,
+          -0.1542
+        ],
+        "wall_ratio_kappa": 0.7006
+      },
+      "Generic_Haar_SUd": {
+        "wall_ratio_kappa": 0.7913,
+        "bulk_std": 1.0051,
+        "gpd_xi": -0.2231,
+        "ci95": [
+          -0.2441,
+          -0.2021
+        ]
+      }
+    },
+    "4": {
+      "theo_kappa_d": 0.8197,
+      "Sym_SatoTate": {
+        "wall_ratio_kappa": 0.7646,
+        "bulk_std": 1.1535,
+        "gpd_xi": -0.2322,
+        "ci95": [
+          -0.2563,
+          -0.208
+        ]
+      },
+      "Sym_11a1_Exact": {
+        "bulk_std": 0.8142,
+        "theta": 0.3583,
+        "gpd_xi": -0.2031,
+        "ci95": [
+          -0.2293,
+          -0.1876
+        ],
+        "wall_ratio_kappa": 0.6334
+      },
+      "Generic_Haar_SUd": {
+        "wall_ratio_kappa": 0.809,
+        "bulk_std": 1.0673,
+        "gpd_xi": -0.226,
+        "ci95": [
+          -0.249,
+          -0.203
+        ]
+      }
+    },
+    "6": {
+      "theo_kappa_d": 0.81459,
+      "Sym_SatoTate": {
+        "wall_ratio_kappa": 0.7963,
+        "bulk_std": 1.2889,
+        "gpd_xi": -0.2462,
+        "ci95": [
+          -0.2718,
+          -0.2207
+        ]
+      },
+      "Sym_11a1_Exact": {
+        "bulk_std": 1.0923,
+        "theta": 0.2726,
+        "gpd_xi": -0.2284,
+        "ci95": [
+          -0.2547,
+          -0.21
+        ],
+        "wall_ratio_kappa": 0.7658
+      },
+      "Generic_Haar_SUd": {
+        "wall_ratio_kappa": 0.8141,
+        "bulk_std": 1.0531,
+        "gpd_xi": -0.212,
+        "ci95": [
+          -0.2271,
+          -0.197
+        ]
+      }
+    }
+  },
+  "part3b_gl3_critical_line": {
+    "sym2_11a1(T=200)": {
+      "N_KS_mid": 25.31,
+      "theta": 0.5468,
+      "gpd_xi": -0.2219,
+      "ci95": [
+        -0.2758,
+        -0.1999
+      ],
+      "xi_toi_implied": -0.2214,
+      "ks_detrended_oos": {
+        "Gumbel_2P": 0.0472,
+        "FHK_2P": 0.0288,
+        "Weibull_GEV_3P": 0.0286,
+        "TOI_Curved_SelfDual_2P": 0.0652,
+        "TOI_Curved_FreeNu_3P": 0.0386
+      }
+    },
+    "sym2_11a1(T=600)": {
+      "N_KS_mid": 25.19,
+      "theta": 0.5484,
+      "gpd_xi": -0.2251,
+      "ci95": [
+        -0.3114,
+        -0.2061
+      ],
+      "xi_toi_implied": -0.2475,
+      "ks_detrended_oos": {
+        "Gumbel_2P": 0.0504,
+        "FHK_2P": 0.037,
+        "Weibull_GEV_3P": 0.0203,
+        "TOI_Curved_SelfDual_2P": 0.0467,
+        "TOI_Curved_FreeNu_3P": 0.029
+      }
+    },
+    "sym2_37a1(T=120)": {
+      "N_KS_mid": 27.16,
+      "theta": 0.4942,
+      "gpd_xi": -0.2689,
+      "ci95": [
+        -0.3574,
+        -0.2555
+      ],
+      "xi_toi_implied": -0.2862,
+      "ks_detrended_oos": {
+        "Gumbel_2P": 0.0794,
+        "FHK_2P": 0.0674,
+        "Weibull_GEV_3P": 0.0325,
+        "TOI_Curved_SelfDual_2P": 0.0362,
+        "TOI_Curved_FreeNu_3P": 0.0359
+      }
+    },
+    "sym2_37a1(T=350)": {
+      "N_KS_mid": 26.68,
+      "theta": 0.4906,
+      "gpd_xi": -0.3331,
+      "ci95": [
+        -0.3647,
+        -0.2963
+      ],
+      "xi_toi_implied": -0.2876,
+      "ks_detrended_oos": {
+        "Gumbel_2P": 0.0849,
+        "FHK_2P": 0.0722,
+        "Weibull_GEV_3P": 0.0286,
+        "TOI_Curved_SelfDual_2P": 0.0385,
+        "TOI_Curved_FreeNu_3P": 0.0238
+      }
+    }
+  },
+  "part3c_toi_weil_positivity": {
+    "U_horizon": 3.2,
+    "primes_used_count": 9,
+    "max_prime_used": 23,
+    "sidelobe_max_leakage_gt5_TOI": 0.000677,
+    "sidelobe_max_leakage_gt5_Fejer": 0.015294,
+    "sidelobe_suppression_gain_x": 22.6,
+    "rogue_offline_zero_min_normalized_response_U8": -0.2614,
+    "families": {
+      "zeta_GL1": {
+        "min_W_on_scan": 3e-06,
+        "W_at_t0_zero": 4e-06,
+        "single_zero_unit_Ghat0": 2.24,
+        "strictly_positive": true
+      },
+      "11a1_GL2_rk0": {
+        "min_W_on_scan": 0.00026,
+        "W_at_t0_zero": 0.000873,
+        "single_zero_unit_Ghat0": 2.24,
+        "strictly_positive": true
+      },
+      "37a1_GL2_rk1": {
+        "min_W_on_scan": 0.303358,
+        "W_at_t0_zero": 2.243666,
+        "single_zero_unit_Ghat0": 2.24,
+        "strictly_positive": true
+      },
+      "Sym2_11a1_GL3": {
+        "min_W_on_scan": 0.009475,
+        "W_at_t0_zero": 0.009767,
+        "single_zero_unit_Ghat0": 2.24,
+        "strictly_positive": true
+      }
+    }
+  },
+  "summary": {
+    "elapsed_sec": 696.38,
+    "gl3_mean_ks_Gumbel_2P": 0.0655,
+    "gl3_mean_ks_FHK_2P": 0.0513,
+    "gl3_mean_ks_TOI_SelfDual_2P": 0.0467,
+    "gl3_mean_ks_TOI_Curved_3P": 0.0318,
+    "gl3_TOI_Curved3P_gain_vs_FHK_pct": 38.0,
+    "gl3_TOI_SelfDual2P_gain_vs_FHK_pct": 9.2
+  }
+}
